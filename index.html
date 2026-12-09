@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#E65100" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>ELMAGOEDUIPTV — Gestor de Descargas APK por Código</title>
+  <title>ELMAGOEDUIPTV — Descargador Directo por Código (MediaFire & APK)</title>
   <link id="pwa-manifest" rel="manifest" href="" />
   <style>
     :root {
@@ -15,7 +15,7 @@
       --bg-card: #1F2630;
       --accent: #FF6D00;
       --accent-hover: #FF8F00;
-      --accent-glow: rgba(255, 109, 0, 0.4);
+      --accent-glow: rgba(255, 109, 0, 0.35);
       --text-main: #F0F6FC;
       --text-muted: #8B949E;
       --border: #30363D;
@@ -105,7 +105,7 @@
       text-decoration: none;
     }
 
-    button:focus, input:focus, .key-btn:focus, .app-card:focus, a.btn:focus {
+    button:focus, input:focus, .key-btn:focus, .app-card:focus, a:focus {
       outline: 3px solid #FFFFFF;
       outline-offset: 2px;
       box-shadow: 0 0 18px var(--accent-glow);
@@ -131,7 +131,7 @@
     .container {
       max-width: 1250px;
       width: 100%;
-      margin: 22px auto;
+      margin: 24px auto;
       padding: 0 20px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -180,7 +180,7 @@
     .code-display::placeholder {
       color: #484F58;
       letter-spacing: 1px;
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     .keypad {
@@ -234,10 +234,10 @@
 
     .status-box {
       margin-top: 16px;
-      padding: 16px;
+      padding: 14px;
       border-radius: 12px;
       background: #0D1117;
-      border: 2px solid var(--accent);
+      border: 1.5px solid var(--border);
       display: none;
     }
 
@@ -299,7 +299,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -369,25 +369,25 @@
       <div class="brand-icon">🧙♂️</div>
       <div class="brand-info">
         <h1>ELMAGO<span>EDUIPTV</span></h1>
-        <p>Descargador Directo de APK por Código · Optimizado para Android TV &amp; PWA</p>
+        <p>Descargador Directo MediaFire &amp; APK por Código · Smart TV &amp; PWA</p>
       </div>
     </div>
 
     <div class="header-btns">
       <button class="btn-orange" id="btn-install" style="display:none;" onclick="installPWA()">📲 Instalar App PWA</button>
-      <button class="btn-dark" onclick="openAdminModal()">➕ Crear Código APK</button>
-      <button class="btn-dark" onclick="resetDefaultCodes()">🔄 Sincronizar Lista</button>
+      <button class="btn-dark" onclick="openAdminModal()">➕ Probar Código Local</button>
+      <button class="btn-dark" onclick="resetOfficialCodes()">🔄 Actualizar Lista Oficial</button>
     </div>
   </header>
 
   <main class="container">
     <section class="panel">
       <div class="panel-title">
-        <span>🔢 INGRESA EL CÓDIGO DE DESCARGA O URL</span>
-        <span style="font-size:0.75rem; color:var(--text-muted);">Android TV Directo</span>
+        <span>🔢 INGRESA EL CÓDIGO O ENLACE MEDIAFIRE</span>
+        <span style="font-size:0.75rem; color:var(--text-muted);">Smart TV OK</span>
       </div>
 
-      <input type="text" id="code-input" class="code-display" placeholder="Ej: 10001 o 20260" autocomplete="off" />
+      <input type="text" id="code-input" class="code-display" placeholder="Ej: 10001" autocomplete="off" />
 
       <div class="keypad">
         <button class="key-btn" onclick="pressKey('1')">1</button>
@@ -404,49 +404,51 @@
         <button class="key-btn action-del" onclick="deleteLast()">⌫ BORRAR</button>
       </div>
 
-      <button class="go-btn" id="btn-go" onclick="executeDownload()">⬇️ DESCARGAR APK / IR</button>
+      <button class="go-btn" onclick="executeDownload()">🚀 ABRIR MEDIAFIRE / DESCARGAR</button>
 
       <div class="status-box" id="status-box"></div>
     </section>
 
     <section class="panel">
       <div class="panel-title">
-        <span>📦 CÓDIGOS DISPONIBLES</span>
-        <span id="total-codes" style="font-size:0.8rem; color:var(--text-muted);">0 apps</span>
+        <span>📦 CÓDIGOS PÚBLICOS ACTIVOS</span>
+        <span id="total-codes" style="font-size:0.8rem; color:var(--text-muted);">0 códigos</span>
       </div>
 
       <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
-        Selecciona un código o escríbelo con tu control remoto para iniciar la descarga directa en tu Android TV:
+        Escribe el código numérico o selecciona una app de la lista para abrir directamente su archivo en MediaFire o descarga APK:
       </p>
 
       <div class="codes-list" id="codes-list"></div>
     </section>
   </main>
 
-  <!-- Modal para Crear Nuevo Código -->
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-box">
-      <h3>➕ Registrar Nuevo Código APK</h3>
+      <h3>➕ Probar Código en este Dispositivo</h3>
+      <p style="font-size:0.78rem; color:#8B949E; margin-bottom:10px;">
+        Nota: Para que el código funcione en todos los televisores de tus clientes, agrégalo dentro de <strong>DEFAULT_CODES</strong> en tu archivo <code>index.html</code> de GitHub.
+      </p>
       <div class="form-group">
         <label>Código Numérico (ej. 55880)</label>
         <input type="text" id="new-code" placeholder="55880" maxlength="8" />
       </div>
       <div class="form-group">
         <label>Nombre de la Aplicación</label>
-        <input type="text" id="new-name" placeholder="Ej: Nébula Player TV v5.0" />
+        <input type="text" id="new-name" placeholder="Ej: Nébula Player APK" />
       </div>
       <div class="form-group">
-        <label>Enlace Directo del Archivo .APK (GitHub Releases o Dropbox)</label>
-        <input type="url" id="new-url" placeholder="https://github.com/usuario/repo/releases/download/v1/app.apk" />
+        <label>Enlace de MediaFire o .APK</label>
+        <input type="url" id="new-url" placeholder="https://www.mediafire.com/file/xxxxxx/app.apk/file" />
       </div>
       <div class="form-group">
-        <label>Versión / Tamaño (Opcional)</label>
-        <input type="text" id="new-meta" placeholder="v5.0 · 18 MB · Android TV" />
+        <label>Descripción (Opcional)</label>
+        <input type="text" id="new-meta" placeholder="MediaFire · Android TV / Móvil" />
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
         <button class="btn-dark" onclick="closeAdminModal()">Cancelar</button>
-        <button class="btn-orange" onclick="saveNewCode()">Guardar Código</button>
+        <button class="btn-orange" onclick="saveNewCode()">Guardar Local</button>
       </div>
     </div>
   </div>
@@ -456,7 +458,6 @@
   </footer>
 
   <script>
-    // Configuración PWA Instalable
     const manifestData = {
       name: "ELMAGOEDUIPTV Downloader",
       short_name: "ELMAGOEDUIPTV",
@@ -489,40 +490,38 @@
     }
 
     // =========================================================================
-    // AQUÍ PUEDES AGREGAR TUS CÓDIGOS FIJOS PARA QUE SALGAN EN TODOS LOS TV
+    // AQUÍ DEBES AGREGAR TUS CÓDIGOS Y ENLACES DE MEDIAFIRE PARA QUE TODOS LOS VEAN
     // =========================================================================
     const DEFAULT_CODES = [
       {
         code: "10001",
-        name: "Nébula Player Oficial Perú (Web/PWA)",
-        meta: "Reproductor IPTV · Smart TV & Móvil",
-        url: "https://edwardfernandezmayta.github.io/NEBULAPLAYER/"
+        name: "Nébula Player Oficial Web/PWA",
+        meta: "Edición Perú · Smart TV & Móvil",
+        url: "https://fernandezmayta.github.io/NEBULAPLAYER/"
       },
       {
         code: "20260",
         name: "VLC Media Player (Android APK Oficial)",
-        meta: "Reproductor Universal · VideoLAN",
+        meta: "Descarga Directa · VideoLAN",
         url: "https://get.videolan.org/vlc-android/3.5.4/VLC-Android-3.5.4-arm64-v8a.apk"
       },
       {
         code: "30300",
         name: "Kodi Media Center (Android APK Oficial)",
-        meta: "Centro Multimedia · Android TV / Box",
+        meta: "Descarga Directa · TV Box",
         url: "https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.1-Omega-arm64-v8a.apk"
       }
+      // EJEMPLO PARA AGREGAR TU ENLACE DE MEDIAFIRE:
+      // ,{
+      //   code: "40400",
+      //   name: "Mi App IPTV MediaFire",
+      //   meta: "Alojado en MediaFire",
+      //   url: "https://www.mediafire.com/file/TU_CODIGO_AQUI/mi_app.apk/file"
+      // }
     ];
 
-    let savedCustom = JSON.parse(localStorage.getItem("elmago_custom_codes")) || [];
-    let appCodes = [...savedCustom, ...DEFAULT_CODES];
-
-    function normalizeDownloadUrl(url) {
-      let clean = url.trim();
-      // Convierte enlaces de Dropbox automáticamente a descarga directa
-      if (clean.includes("dropbox.com") && clean.includes("dl=0")) {
-        clean = clean.replace("dl=0", "dl=1");
-      }
-      return clean;
-    }
+    let localExtras = JSON.parse(localStorage.getItem("elmago_extra_codes")) || [];
+    let appCodes = [...DEFAULT_CODES, ...localExtras];
 
     function renderCodes() {
       const list = document.getElementById("codes-list");
@@ -537,9 +536,9 @@
           <div class="app-code-badge">${item.code}</div>
           <div class="app-details">
             <h4>${item.name}</h4>
-            <span>${item.meta || "Descarga directa APK"}</span>
+            <span>${item.meta || "Enlace Directo / MediaFire"}</span>
           </div>
-          <span style="font-size:1.2rem;">⬇️</span>
+          <a href="${item.url}" class="btn btn-orange" style="padding:7px 12px; font-size:0.8rem;" onclick="event.stopPropagation();">🚀</a>
         `;
         card.onclick = () => {
           document.getElementById("code-input").value = item.code;
@@ -556,8 +555,7 @@
     }
 
     function pressKey(num) {
-      const input = document.getElementById("code-input");
-      input.value += num;
+      document.getElementById("code-input").value += num;
     }
 
     function clearCode() {
@@ -570,57 +568,52 @@
       input.value = input.value.slice(0, -1);
     }
 
-    // Descarga directa compatible con Android TV (sin bloqueos de popups)
-    function startDirectNavigation(targetUrl, labelName, codeText) {
-      const finalUrl = normalizeDownloadUrl(targetUrl);
-      const statusBox = document.getElementById("status-box");
-      statusBox.classList.add("show");
-
-      statusBox.innerHTML = `
-        <div style="color:#3FB950; font-weight:800; font-size:1rem; margin-bottom:6px;">
-          ✅ Iniciando descarga: ${labelName}
-        </div>
-        <div style="font-size:0.8rem; color:#8B949E; margin-bottom:12px; word-break:break-all;">
-          ${finalUrl}
-        </div>
-        <a id="direct-anchor" href="${finalUrl}" download class="btn btn-orange" style="width:100%; font-size:1rem; padding:14px;">
-          ⬇️ PULSA AQUÍ SI NO INICIA AUTOMÁTICAMENTE (${codeText})
-        </a>
-      `;
-
-      const anchor = document.getElementById("direct-anchor");
-      if (anchor) {
-        anchor.focus();
+    function normalizeUrl(input) {
+      let clean = input.trim();
+      if (clean.startsWith("mediafire.com") || clean.startsWith("www.mediafire.com")) {
+        clean = "https://" + clean;
       }
-
-      // Redirección directa en la misma pestaña para que Android TV no bloquee el popup
-      setTimeout(() => {
-        window.location.assign(finalUrl);
-      }, 450);
+      return clean;
     }
 
     function executeDownload() {
       const raw = document.getElementById("code-input").value.trim();
       const statusBox = document.getElementById("status-box");
-
       if (!raw) {
-        statusBox.classList.add("show");
-        statusBox.innerHTML = `<div style="color:#FF7B72; font-weight:800;">⚠️ Ingresa un código numérico o URL primero.</div>`;
+        alert("⚠️ Ingresa un código numérico o un enlace de MediaFire.");
         return;
       }
 
       const found = appCodes.find(c => c.code.toLowerCase() === raw.toLowerCase());
+      statusBox.classList.add("show");
 
       if (found) {
-        startDirectNavigation(found.url, found.name, found.code);
-      } else if (raw.startsWith("http://") || raw.startsWith("https://")) {
-        startDirectNavigation(raw, "Enlace Directo", "URL");
-      } else {
-        statusBox.classList.add("show");
         statusBox.innerHTML = `
-          <div style="color:#FF7B72; font-weight:800;">❌ El código "${raw}" no existe en la lista.</div>
-          <div style="font-size:0.8rem; color:#8B949E; margin-top:4px;">Verifica el número o agrégalo con el botón "➕ Crear Código APK".</div>
+          <div style="color:#3FB950; font-weight:800; margin-bottom:6px;">✅ Abriendo: ${found.name}</div>
+          <div style="font-size:0.8rem; color:#8B949E; margin-bottom:10px; word-break:break-all;">${found.url}</div>
+          <a id="direct-link-btn" href="${found.url}" class="btn btn-orange" style="width:100%;">
+            🚀 CONTINUAR A MEDIAFIRE / DESCARGAR (${found.code})
+          </a>
         `;
+        document.getElementById("direct-link-btn").focus();
+        window.location.assign(found.url);
+      } else {
+        const directUrl = normalizeUrl(raw);
+        if (directUrl.startsWith("http://") || directUrl.startsWith("https://")) {
+          statusBox.innerHTML = `
+            <div style="color:#3FB950; font-weight:800; margin-bottom:6px;">🌐 Abriendo enlace directo...</div>
+            <a id="direct-link-btn" href="${directUrl}" class="btn btn-orange" style="width:100%;">
+              🚀 CONTINUAR AL ENLACE
+            </a>
+          `;
+          document.getElementById("direct-link-btn").focus();
+          window.location.assign(directUrl);
+        } else {
+          statusBox.innerHTML = `
+            <div style="color:#FF7B72; font-weight:800;">❌ El código "${raw}" no está registrado.</div>
+            <div style="font-size:0.8rem; color:#8B949E; margin-top:4px;">Verifica el número o pega el enlace completo de MediaFire.</div>
+          `;
+        }
       }
     }
 
@@ -635,19 +628,18 @@
     function saveNewCode() {
       const code = document.getElementById("new-code").value.trim();
       const name = document.getElementById("new-name").value.trim();
-      const url = document.getElementById("new-url").value.trim();
+      const url = normalizeUrl(document.getElementById("new-url").value);
       const meta = document.getElementById("new-meta").value.trim();
 
       if (!code || !name || !url) {
-        alert("⚠️ Completa el código, el nombre y el enlace de descarga.");
+        alert("⚠️ Completa el código, el nombre y el enlace de MediaFire.");
         return;
       }
 
-      savedCustom = savedCustom.filter(c => c.code !== code);
-      savedCustom.unshift({ code, name, url, meta: meta || "APK Personalizado" });
-      localStorage.setItem("elmago_custom_codes", JSON.stringify(savedCustom));
-
-      appCodes = [...savedCustom, ...DEFAULT_CODES];
+      localExtras = localExtras.filter(c => c.code !== code);
+      localExtras.unshift({ code, name, url, meta: meta || "MediaFire / APK" });
+      localStorage.setItem("elmago_extra_codes", JSON.stringify(localExtras));
+      appCodes = [...DEFAULT_CODES, ...localExtras];
       renderCodes();
       closeAdminModal();
 
@@ -655,13 +647,15 @@
       document.getElementById("new-name").value = "";
       document.getElementById("new-url").value = "";
       document.getElementById("new-meta").value = "";
+      alert(`✅ Código ${code} guardado en este dispositivo.`);
     }
 
-    function resetDefaultCodes() {
-      localStorage.removeItem("elmago_custom_codes");
-      savedCustom = [];
+    function resetOfficialCodes() {
+      localStorage.removeItem("elmago_extra_codes");
+      localExtras = [];
       appCodes = [...DEFAULT_CODES];
       renderCodes();
+      alert("✅ Lista oficial actualizada.");
     }
 
     document.getElementById("code-input").addEventListener("keydown", (e) => {
