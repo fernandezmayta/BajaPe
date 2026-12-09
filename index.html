@@ -6,27 +6,28 @@
   <meta name="theme-color" content="#E65100" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ELMAGOEDUIPTV" />
-  <title>ELMAGOEDUIPTV — Downloader &amp; Gestor APK Smart TV</title>
+  <title>ELMAGOEDUIPTV — Gestor de Descargas APK por Código</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
   <style>
     :root {
-      --brand-orange: #FF6D00;
-      --brand-orange-dark: #E65100;
-      --brand-amber: #FFAB00;
       --bg-dark: #0D1117;
       --bg-panel: #161B22;
       --bg-card: #1F2630;
-      --border-color: #30363D;
+      --accent: #FF6D00;
+      --accent-hover: #FF8F00;
+      --accent-glow: rgba(255, 109, 0, 0.4);
       --text-main: #F0F6FC;
       --text-muted: #8B949E;
-      --focus-glow: 0 0 0 3px #FF6D00, 0 0 22px rgba(255, 109, 0, 0.65);
+      --border: #30363D;
+      --success: #2EA043;
+      --danger: #F85149;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
@@ -37,19 +38,16 @@
       flex-direction: column;
     }
 
-    /* Barra Superior estilo Downloader */
     header {
-      background: linear-gradient(90deg, #161B22 0%, #1F150C 100%);
-      border-bottom: 3px solid var(--brand-orange);
-      padding: 14px 22px;
+      background: var(--bg-panel);
+      border-bottom: 3px solid var(--accent);
+      padding: 14px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     }
 
     .brand {
@@ -58,29 +56,27 @@
       gap: 12px;
     }
 
-    .logo-icon {
+    .brand-icon {
       width: 46px;
       height: 46px;
+      background: linear-gradient(135deg, var(--accent), #D84315);
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-dark));
-      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
-      font-weight: 900;
-      box-shadow: 0 4px 14px rgba(255, 109, 0, 0.45);
+      box-shadow: 0 4px 12px var(--accent-glow);
     }
 
     .brand-info h1 {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 900;
       letter-spacing: 0.5px;
       color: #FFFFFF;
     }
 
     .brand-info h1 span {
-      color: var(--brand-orange);
+      color: var(--accent);
     }
 
     .brand-info p {
@@ -90,59 +86,56 @@
 
     .header-btns {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .btn {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1.5px solid var(--border-color);
-      padding: 9px 15px;
+    button, .btn {
+      border: none;
       border-radius: 10px;
-      font-size: 0.85rem;
+      padding: 10px 16px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.16s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.18s ease;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
     }
 
-    .btn:hover, .btn:focus {
-      outline: none;
-      border-color: var(--brand-orange);
-      background: #2A1E17;
-      color: var(--brand-amber);
+    button:focus, input:focus, .key-btn:focus, .app-card:focus, a.btn:focus {
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+      box-shadow: 0 0 18px var(--accent-glow);
     }
 
     .btn-orange {
-      background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-dark));
-      border-color: var(--brand-orange);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(255, 109, 0, 0.35);
-    }
-
-    .btn-orange:hover, .btn-orange:focus {
-      background: #FF8F00;
+      background: var(--accent);
       color: #FFFFFF;
     }
-
-    .tv-focus:focus {
-      outline: none;
-      box-shadow: var(--focus-glow) !important;
-      transform: scale(1.02);
+    .btn-orange:hover {
+      background: var(--accent-hover);
     }
 
-    /* Layout Principal */
+    .btn-dark {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+    }
+    .btn-dark:hover {
+      border-color: var(--accent);
+    }
+
     .container {
-      max-width: 1200px;
+      max-width: 1250px;
       width: 100%;
-      margin: 0 auto;
-      padding: 20px;
+      margin: 22px auto;
+      padding: 0 20px;
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 20px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
       flex: 1;
     }
 
@@ -152,275 +145,220 @@
       }
     }
 
-    /* Panel Izquierdo: Teclado Numérico tipo Downloader */
-    .keypad-panel {
+    .panel {
       background: var(--bg-panel);
-      border: 1px solid var(--border-color);
-      border-top: 4px solid var(--brand-orange);
+      border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .section-title {
-      font-size: 0.9rem;
+    .panel-title {
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--brand-amber);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .code-display {
-      background: #090C10;
-      border: 2px solid var(--brand-orange);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .code-display input {
-      background: transparent;
-      border: none;
-      color: #FFFFFF;
-      font-size: 1.5rem;
-      font-weight: 900;
-      letter-spacing: 3px;
       width: 100%;
+      background: #090C10;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #FFFFFF;
       text-align: center;
-      outline: none;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
     }
 
-    .code-display input::placeholder {
+    .code-display::placeholder {
       color: #484F58;
+      letter-spacing: 1px;
       font-size: 1rem;
-      letter-spacing: 0.5px;
-      font-weight: 600;
     }
 
-    .numpad {
+    .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .num-btn {
+    .key-btn {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
       color: #FFFFFF;
-      font-size: 1.25rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 1.35rem;
       font-weight: 800;
-      padding: 14px 0;
-      border-radius: 10px;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
-    .num-btn:hover, .num-btn:focus {
-      background: var(--brand-orange);
-      border-color: var(--brand-orange);
-      outline: none;
+    .key-btn:hover {
+      background: #28313E;
+      border-color: var(--accent);
     }
 
-    .num-btn.action-del {
-      background: #2D1618;
+    .key-btn.action-clear {
+      background: rgba(248, 81, 73, 0.16);
       color: #FF7B72;
+      border-color: rgba(248, 81, 73, 0.4);
       font-size: 1rem;
     }
 
-    .num-btn.action-go {
-      background: var(--brand-orange);
-      color: #FFFFFF;
-      font-size: 1.05rem;
+    .key-btn.action-del {
+      background: rgba(255, 109, 0, 0.16);
+      color: var(--accent);
+      border-color: rgba(255, 109, 0, 0.4);
+      font-size: 1rem;
     }
 
-    /* Panel Derecho: Barra URL + Catálogo de Códigos APK */
-    .main-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .url-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .url-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .url-row input {
-      flex: 1;
-      min-width: 220px;
-      background: #090C10;
-      border: 1.5px solid var(--border-color);
-      color: #FFFFFF;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-    }
-
-    .url-row input:focus {
-      outline: none;
-      border-color: var(--brand-orange);
-    }
-
-    .status-banner {
-      background: #1C1917;
-      border-left: 4px solid var(--brand-orange);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      color: #E5E7EB;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    /* Catálogo de Apps / APKs con Código */
-    .catalog-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .catalog-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .apk-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
-    }
-
-    .apk-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: all 0.2s;
-    }
-
-    .apk-card:hover {
-      border-color: var(--brand-orange);
-      transform: translateY(-2px);
-    }
-
-    .apk-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .code-pill {
-      background: rgba(255, 109, 0, 0.18);
-      color: var(--brand-amber);
-      border: 1px solid var(--brand-orange);
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 0.8rem;
+    .go-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.15rem;
       font-weight: 900;
       letter-spacing: 1px;
+      background: linear-gradient(135deg, var(--accent), #E65100);
+      color: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px var(--accent-glow);
     }
 
-    .apk-version {
-      font-size: 0.72rem;
-      color: var(--text-muted);
+    .status-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #0D1117;
+      border: 2px solid var(--accent);
+      display: none;
     }
 
-    .apk-name {
-      font-size: 1rem;
-      font-weight: 800;
+    .status-box.show {
+      display: block;
+    }
+
+    .codes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .app-card:hover {
+      border-color: var(--accent);
+      background: #252E3B;
+    }
+
+    .app-code-badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      letter-spacing: 1px;
+      min-width: 78px;
+      text-align: center;
+    }
+
+    .app-details {
+      flex: 1;
+    }
+
+    .app-details h4 {
+      font-size: 0.95rem;
       color: #FFFFFF;
     }
 
-    .apk-desc {
+    .app-details span {
       font-size: 0.78rem;
       color: var(--text-muted);
-      line-height: 1.35;
     }
 
-    /* Modal para Crear Código Personalizado */
-    .modal-bg {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 300;
+      z-index: 999;
     }
 
-    .modal-bg.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
     .modal-box {
       background: var(--bg-panel);
-      border: 1px solid var(--border-color);
-      border-top: 4px solid var(--brand-orange);
+      border: 2px solid var(--accent);
       border-radius: 16px;
-      padding: 20px;
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: 22px;
     }
 
     .modal-box h3 {
-      color: var(--brand-orange);
-      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 12px;
     }
 
-    .modal-box input {
-      background: #090C10;
-      border: 1px solid var(--border-color);
-      color: #FFFFFF;
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #0D1117;
+      color: #FFFFFF;
       font-size: 0.9rem;
     }
 
-    /* Pie de página */
     footer {
-      background: #090C10;
-      border-top: 2px solid var(--brand-orange);
-      padding: 15px 20px;
+      background: var(--bg-panel);
+      border-top: 2px solid var(--accent);
       text-align: center;
+      padding: 14px 20px;
+      margin-top: auto;
       font-size: 0.85rem;
       color: var(--text-muted);
     }
 
     footer strong {
-      color: var(--brand-orange);
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
     }
   </style>
 </head>
@@ -428,282 +366,309 @@
 
   <header>
     <div class="brand">
-      <div class="logo-icon">⬇</div>
+      <div class="brand-icon">🧙♂️</div>
       <div class="brand-info">
-        <h1>ELMAGO<span>EDU</span>IPTV</h1>
-        <p>Downloader APK por Código · Smart TV, Android TV &amp; PWA</p>
+        <h1>ELMAGO<span>EDUIPTV</span></h1>
+        <p>Descargador Directo de APK por Código · Optimizado para Android TV &amp; PWA</p>
       </div>
     </div>
 
     <div class="header-btns">
-      <button class="btn tv-focus" onclick="openCreateModal()">➕ Crear Código APK</button>
-      <button class="btn tv-focus" id="btnInstallPwa" style="display:none;" onclick="installPWA()">📲 Instalar App PWA</button>
+      <button class="btn-orange" id="btn-install" style="display:none;" onclick="installPWA()">📲 Instalar App PWA</button>
+      <button class="btn-dark" onclick="openAdminModal()">➕ Crear Código APK</button>
+      <button class="btn-dark" onclick="resetDefaultCodes()">🔄 Sincronizar Lista</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- Teclado Numérico estilo Downloader -->
-    <section class="keypad-panel">
-      <div class="section-title">🔢 Ingresa Código de Descarga</div>
-
-      <div class="code-display">
-        <input type="text" id="codeInput" maxlength="8" placeholder="Ej: 10101" class="tv-focus" onkeydown="if(event.key==='Enter') resolveCode()" />
+    <section class="panel">
+      <div class="panel-title">
+        <span>🔢 INGRESA EL CÓDIGO DE DESCARGA O URL</span>
+        <span style="font-size:0.75rem; color:var(--text-muted);">Android TV Directo</span>
       </div>
 
-      <div class="numpad">
-        <button class="num-btn tv-focus" onclick="pressDigit('1')">1</button>
-        <button class="num-btn tv-focus" onclick="pressDigit('2')">2</button>
-        <button class="num-btn tv-focus" onclick="pressDigit('3')">3</button>
-        <button class="num-btn tv-focus" onclick="pressDigit('4')">4</button>
-        <button class="num-btn tv-focus" onclick="pressDigit('5')">5</button>
-        <button class="num-btn tv-focus" onclick="pressDigit('6')">6</button>
-        <button class="num-btn tv-focus" onclick="pressDigit('7')">7</button>
-        <button class="num-btn tv-focus" onclick="pressDigit('8')">8</button>
-        <button class="num-btn tv-focus" onclick="pressDigit('9')">9</button>
-        <button class="num-btn action-del tv-focus" onclick="clearCode()">BORRAR</button>
-        <button class="num-btn tv-focus" onclick="pressDigit('0')">0</button>
-        <button class="num-btn action-go tv-focus" onclick="resolveCode()">IR ➔</button>
+      <input type="text" id="code-input" class="code-display" placeholder="Ej: 10001 o 20260" autocomplete="off" />
+
+      <div class="keypad">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+        <button class="key-btn action-clear" onclick="clearCode()">LIMPIAR</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn action-del" onclick="deleteLast()">⌫ BORRAR</button>
       </div>
 
-      <p style="font-size:0.78rem; color:var(--text-muted); text-align:center;">
-        Usa el control remoto de tu Smart TV o TV Box para marcar el código y descargar el APK directo.
-      </p>
+      <button class="go-btn" id="btn-go" onclick="executeDownload()">⬇️ DESCARGAR APK / IR</button>
+
+      <div class="status-box" id="status-box"></div>
     </section>
 
-    <!-- Panel Derecho: URL Directa y Catálogo -->
-    <section class="main-panel">
-      <div class="url-box">
-        <div class="section-title">🌐 Descarga Directa por Enlace (.APK / .ZIP / .M3U)</div>
-        <div class="url-row">
-          <input type="text" id="directUrlInput" class="tv-focus" placeholder="https://tudominio.com/aplicacion.apk o código numérico..." onkeydown="if(event.key==='Enter') handleDirectInput()" />
-          <button class="btn btn-orange tv-focus" onclick="handleDirectInput()">⬇ Descargar Ahora</button>
-        </div>
-
-        <div class="status-banner" id="statusBanner">
-          <span>🟢 Sistema <strong>ELMAGOEDUIPTV</strong> listo. Escribe un código o selecciona una app abajo.</span>
-        </div>
+    <section class="panel">
+      <div class="panel-title">
+        <span>📦 CÓDIGOS DISPONIBLES</span>
+        <span id="total-codes" style="font-size:0.8rem; color:var(--text-muted);">0 apps</span>
       </div>
 
-      <div class="catalog-box">
-        <div class="catalog-header">
-          <div class="section-title">📦 Códigos Rápidos Disponibles</div>
-          <span style="font-size:0.78rem; color:var(--text-muted);" id="totalAppsBadge">0 apps registradas</span>
-        </div>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
+        Selecciona un código o escríbelo con tu control remoto para iniciar la descarga directa en tu Android TV:
+      </p>
 
-        <div class="apk-grid" id="apkGrid"></div>
-      </div>
+      <div class="codes-list" id="codes-list"></div>
     </section>
   </main>
 
-  <footer>
-    <div><strong>ELMAGOEDUIPTV</strong> — Gestor de Descargas APK por Código (PWA &amp; Smart TV)</div>
-    <div style="margin-top:4px;">CREADO POR <strong>EDWARD FERNANDEZ MAYTA</strong></div>
-  </footer>
-
-  <!-- Modal para Agregar Nuevo Código APK -->
-  <div class="modal-bg" id="createModal">
+  <!-- Modal para Crear Nuevo Código -->
+  <div class="modal-backdrop" id="admin-modal">
     <div class="modal-box">
       <h3>➕ Registrar Nuevo Código APK</h3>
-      <p style="font-size:0.8rem; color:var(--text-muted);">Asigna un código numérico corto a cualquier enlace directo de descarga APK:</p>
-      <input type="text" id="newCode" maxlength="8" placeholder="Código numérico (ej. 55443)" />
-      <input type="text" id="newName" placeholder="Nombre de la App (ej. Nébula Player TV)" />
-      <input type="text" id="newDesc" placeholder="Descripción corta (ej. Reproductor IPTV Smart TV)" />
-      <input type="text" id="newUrl" placeholder="Enlace directo al archivo .apk (https://...)" />
-      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
-        <button class="btn" onclick="closeCreateModal()">Cancelar</button>
-        <button class="btn btn-orange" onclick="saveCustomApk()">Guardar Código</button>
+      <div class="form-group">
+        <label>Código Numérico (ej. 55880)</label>
+        <input type="text" id="new-code" placeholder="55880" maxlength="8" />
+      </div>
+      <div class="form-group">
+        <label>Nombre de la Aplicación</label>
+        <input type="text" id="new-name" placeholder="Ej: Nébula Player TV v5.0" />
+      </div>
+      <div class="form-group">
+        <label>Enlace Directo del Archivo .APK (GitHub Releases o Dropbox)</label>
+        <input type="url" id="new-url" placeholder="https://github.com/usuario/repo/releases/download/v1/app.apk" />
+      </div>
+      <div class="form-group">
+        <label>Versión / Tamaño (Opcional)</label>
+        <input type="text" id="new-meta" placeholder="v5.0 · 18 MB · Android TV" />
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button class="btn-dark" onclick="closeAdminModal()">Cancelar</button>
+        <button class="btn-orange" onclick="saveNewCode()">Guardar Código</button>
       </div>
     </div>
   </div>
 
+  <footer>
+    <strong>ELMAGOEDUIPTV</strong> · Sistema PWA &amp; Descargador Directo por Códigos · Creado por <strong>EDWARD FERNANDEZ MAYTA</strong>
+  </footer>
+
   <script>
-    const defaultApkList = [
-      {
-        code: "10101",
-        name: "Nébula Player Oficial TV",
-        version: "v5.0 Perú",
-        desc: "Reproductor IPTV M3U & Smart TV optimizado para Android TV y celular.",
-        url: "https://github.com"
-      },
-      {
-        code: "20202",
-        name: "VLC Media Player Android TV",
-        version: "Oficial",
-        desc: "Reproductor multimedia universal compatible con listas M3U y enlaces directos.",
-        url: "https://get.videolan.org/vlc-android/"
-      },
-      {
-        code: "30303",
-        name: "Kodi Media Center APK",
-        version: "v21 Omega",
-        desc: "Centro multimedia completo para TV Box, Fire TV y Android.",
-        url: "https://kodi.tv/download/android/"
-      },
-      {
-        code: "40404",
-        name: "Send Files to TV",
-        version: "Utilidad TV",
-        desc: "Transfiere archivos APK desde tu celular hacia tu Smart TV por Wi-Fi.",
-        url: "https://sendfilestotv.app/"
-      }
-    ];
-
-    let apkCatalog = JSON.parse(localStorage.getItem("elmagoedu_apks") || "null") || [...defaultApkList];
-    let deferredPrompt = null;
-
-    function saveCatalog() {
-      localStorage.setItem("elmagoedu_apks", JSON.stringify(apkCatalog));
-    }
-
-    function renderCatalog() {
-      const grid = document.getElementById("apkGrid");
-      document.getElementById("totalAppsBadge").textContent = apkCatalog.length + " códigos activos";
-      grid.innerHTML = "";
-
-      apkCatalog.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "apk-card";
-        card.innerHTML = `
-          <div>
-            <div class="apk-top">
-              <span class="code-pill">CÓDIGO: ${item.code}</span>
-              <span class="apk-version">${item.version || "APK"}</span>
-            </div>
-            <div class="apk-name" style="margin-top:8px;">${item.name}</div>
-            <div class="apk-desc" style="margin-top:4px;">${item.desc}</div>
-          </div>
-          <button class="btn btn-orange tv-focus" style="width:100%; justify-content:center;" onclick="triggerDownload('${item.code}')">
-            ⬇ Descargar (${item.code})
-          </button>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function pressDigit(digit) {
-      const input = document.getElementById("codeInput");
-      if (input.value.length < 8) {
-        input.value += digit;
-      }
-    }
-
-    function clearCode() {
-      document.getElementById("codeInput").value = "";
-      updateStatus("🟡 Código borrado. Listo para ingresar uno nuevo.");
-    }
-
-    function updateStatus(htmlMsg) {
-      document.getElementById("statusBanner").innerHTML = `<span>${htmlMsg}</span>`;
-    }
-
-    function resolveCode() {
-      const code = document.getElementById("codeInput").value.trim();
-      if (!code) {
-        updateStatus("⚠️ Por favor ingresa un código numérico primero.");
-        return;
-      }
-      triggerDownload(code);
-    }
-
-    function handleDirectInput() {
-      const val = document.getElementById("directUrlInput").value.trim();
-      if (!val) return;
-      if (/^\d+$/.test(val)) {
-        triggerDownload(val);
-      } else {
-        const formattedUrl = val.startsWith("http") ? val : "https://" + val;
-        startFileDownload(formattedUrl, "Enlace directo");
-      }
-    }
-
-    function triggerDownload(code) {
-      const found = apkCatalog.find(a => a.code === code);
-      if (!found) {
-        updateStatus(`❌ Código <strong>${code}</strong> no encontrado. Verifica el número o agrégalo con "+ Crear Código APK".`);
-        return;
-      }
-      document.getElementById("codeInput").value = found.code;
-      document.getElementById("directUrlInput").value = found.url;
-      startFileDownload(found.url, found.name);
-    }
-
-    function startFileDownload(url, label) {
-      updateStatus(`🚀 Conectando descarga de <strong>${label}</strong>... Si no inicia automático, revisa tus descargas.`);
-      const link = document.createElement("a");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    function openCreateModal() {
-      document.getElementById("createModal").classList.add("open");
-    }
-
-    function closeCreateModal() {
-      document.getElementById("createModal").classList.remove("open");
-    }
-
-    function saveCustomApk() {
-      const code = document.getElementById("newCode").value.trim();
-      const name = document.getElementById("newName").value.trim();
-      const desc = document.getElementById("newDesc").value.trim() || "Aplicación APK agregada por el administrador.";
-      const url = document.getElementById("newUrl").value.trim();
-
-      if (!code || !name || !url) {
-        alert("Completa el código numérico, el nombre y el enlace APK.");
-        return;
-      }
-
-      apkCatalog = apkCatalog.filter(item => item.code !== code);
-      apkCatalog.unshift({ code, name, version: "Personalizado", desc, url });
-      saveCatalog();
-      renderCatalog();
-      closeCreateModal();
-      updateStatus(`✅ Código <strong>${code}</strong> (${name}) registrado correctamente.`);
-
-      document.getElementById("newCode").value = "";
-      document.getElementById("newName").value = "";
-      document.getElementById("newDesc").value = "";
-      document.getElementById("newUrl").value = "";
-    }
-
-    /* Sistema PWA Instalable */
-    const pwaManifest = {
-      name: "ELMAGOEDUIPTV Downloader APK",
+    // Configuración PWA Instalable
+    const manifestData = {
+      name: "ELMAGOEDUIPTV Downloader",
       short_name: "ELMAGOEDUIPTV",
       start_url: ".",
       display: "standalone",
       background_color: "#0D1117",
       theme_color: "#FF6D00",
       icons: [{
-        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FF6D00'/%3E%3Ctext x='50' y='66' font-size='50' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%AC%87%3C/text%3E%3C/svg%3E",
+        src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23FF6D00'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white'>🧙♂️</text></svg>",
         sizes: "192x192",
         type: "image/svg+xml"
       }]
     };
-    const manifestBlob = new Blob([JSON.stringify(pwaManifest)], { type: "application/json" });
-    const manifestLink = document.createElement("link");
-    manifestLink.rel = "manifest";
-    manifestLink.href = URL.createObjectURL(manifestBlob);
-    document.head.appendChild(manifestLink);
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+    document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(manifestBlob));
 
-    window.addEventListener("beforeinstallprompt", (e) => {
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      document.getElementById("btnInstallPwa").style.display = "inline-flex";
+      document.getElementById('btn-install').style.display = 'inline-flex';
     });
 
     function installPWA() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
         deferredPrompt = null;
+        document.getElementById('btn-install').style.display = 'none';
       }
     }
 
-    renderCatalog();
+    // =========================================================================
+    // AQUÍ PUEDES AGREGAR TUS CÓDIGOS FIJOS PARA QUE SALGAN EN TODOS LOS TV
+    // =========================================================================
+    const DEFAULT_CODES = [
+      {
+        code: "10001",
+        name: "Nébula Player Oficial Perú (Web/PWA)",
+        meta: "Reproductor IPTV · Smart TV & Móvil",
+        url: "https://edwardfernandezmayta.github.io/NEBULAPLAYER/"
+      },
+      {
+        code: "20260",
+        name: "VLC Media Player (Android APK Oficial)",
+        meta: "Reproductor Universal · VideoLAN",
+        url: "https://get.videolan.org/vlc-android/3.5.4/VLC-Android-3.5.4-arm64-v8a.apk"
+      },
+      {
+        code: "30300",
+        name: "Kodi Media Center (Android APK Oficial)",
+        meta: "Centro Multimedia · Android TV / Box",
+        url: "https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.1-Omega-arm64-v8a.apk"
+      }
+    ];
+
+    let savedCustom = JSON.parse(localStorage.getItem("elmago_custom_codes")) || [];
+    let appCodes = [...savedCustom, ...DEFAULT_CODES];
+
+    function normalizeDownloadUrl(url) {
+      let clean = url.trim();
+      // Convierte enlaces de Dropbox automáticamente a descarga directa
+      if (clean.includes("dropbox.com") && clean.includes("dl=0")) {
+        clean = clean.replace("dl=0", "dl=1");
+      }
+      return clean;
+    }
+
+    function renderCodes() {
+      const list = document.getElementById("codes-list");
+      list.innerHTML = "";
+      document.getElementById("total-codes").textContent = `${appCodes.length} códigos`;
+
+      appCodes.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "app-card";
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <div class="app-code-badge">${item.code}</div>
+          <div class="app-details">
+            <h4>${item.name}</h4>
+            <span>${item.meta || "Descarga directa APK"}</span>
+          </div>
+          <span style="font-size:1.2rem;">⬇️</span>
+        `;
+        card.onclick = () => {
+          document.getElementById("code-input").value = item.code;
+          executeDownload();
+        };
+        card.onkeydown = (e) => {
+          if (e.key === "Enter") {
+            document.getElementById("code-input").value = item.code;
+            executeDownload();
+          }
+        };
+        list.appendChild(card);
+      });
+    }
+
+    function pressKey(num) {
+      const input = document.getElementById("code-input");
+      input.value += num;
+    }
+
+    function clearCode() {
+      document.getElementById("code-input").value = "";
+      document.getElementById("status-box").classList.remove("show");
+    }
+
+    function deleteLast() {
+      const input = document.getElementById("code-input");
+      input.value = input.value.slice(0, -1);
+    }
+
+    // Descarga directa compatible con Android TV (sin bloqueos de popups)
+    function startDirectNavigation(targetUrl, labelName, codeText) {
+      const finalUrl = normalizeDownloadUrl(targetUrl);
+      const statusBox = document.getElementById("status-box");
+      statusBox.classList.add("show");
+
+      statusBox.innerHTML = `
+        <div style="color:#3FB950; font-weight:800; font-size:1rem; margin-bottom:6px;">
+          ✅ Iniciando descarga: ${labelName}
+        </div>
+        <div style="font-size:0.8rem; color:#8B949E; margin-bottom:12px; word-break:break-all;">
+          ${finalUrl}
+        </div>
+        <a id="direct-anchor" href="${finalUrl}" download class="btn btn-orange" style="width:100%; font-size:1rem; padding:14px;">
+          ⬇️ PULSA AQUÍ SI NO INICIA AUTOMÁTICAMENTE (${codeText})
+        </a>
+      `;
+
+      const anchor = document.getElementById("direct-anchor");
+      if (anchor) {
+        anchor.focus();
+      }
+
+      // Redirección directa en la misma pestaña para que Android TV no bloquee el popup
+      setTimeout(() => {
+        window.location.assign(finalUrl);
+      }, 450);
+    }
+
+    function executeDownload() {
+      const raw = document.getElementById("code-input").value.trim();
+      const statusBox = document.getElementById("status-box");
+
+      if (!raw) {
+        statusBox.classList.add("show");
+        statusBox.innerHTML = `<div style="color:#FF7B72; font-weight:800;">⚠️ Ingresa un código numérico o URL primero.</div>`;
+        return;
+      }
+
+      const found = appCodes.find(c => c.code.toLowerCase() === raw.toLowerCase());
+
+      if (found) {
+        startDirectNavigation(found.url, found.name, found.code);
+      } else if (raw.startsWith("http://") || raw.startsWith("https://")) {
+        startDirectNavigation(raw, "Enlace Directo", "URL");
+      } else {
+        statusBox.classList.add("show");
+        statusBox.innerHTML = `
+          <div style="color:#FF7B72; font-weight:800;">❌ El código "${raw}" no existe en la lista.</div>
+          <div style="font-size:0.8rem; color:#8B949E; margin-top:4px;">Verifica el número o agrégalo con el botón "➕ Crear Código APK".</div>
+        `;
+      }
+    }
+
+    function openAdminModal() {
+      document.getElementById("admin-modal").classList.add("open");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.remove("open");
+    }
+
+    function saveNewCode() {
+      const code = document.getElementById("new-code").value.trim();
+      const name = document.getElementById("new-name").value.trim();
+      const url = document.getElementById("new-url").value.trim();
+      const meta = document.getElementById("new-meta").value.trim();
+
+      if (!code || !name || !url) {
+        alert("⚠️ Completa el código, el nombre y el enlace de descarga.");
+        return;
+      }
+
+      savedCustom = savedCustom.filter(c => c.code !== code);
+      savedCustom.unshift({ code, name, url, meta: meta || "APK Personalizado" });
+      localStorage.setItem("elmago_custom_codes", JSON.stringify(savedCustom));
+
+      appCodes = [...savedCustom, ...DEFAULT_CODES];
+      renderCodes();
+      closeAdminModal();
+
+      document.getElementById("new-code").value = "";
+      document.getElementById("new-name").value = "";
+      document.getElementById("new-url").value = "";
+      document.getElementById("new-meta").value = "";
+    }
+
+    function resetDefaultCodes() {
+      localStorage.removeItem("elmago_custom_codes");
+      savedCustom = [];
+      appCodes = [...DEFAULT_CODES];
+      renderCodes();
+    }
+
+    document.getElementById("code-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") executeDownload();
+    });
+
+    renderCodes();
   </script>
 </body>
 </html>
