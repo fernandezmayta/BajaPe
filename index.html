@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#E65100" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>ELMAGOEDUIPTV — Descargador Directo por Código (MediaFire & APK)</title>
+  <title>ELMAGOEDUIPTV — Códigos Globales MediaFire & APK</title>
   <link id="pwa-manifest" rel="manifest" href="" />
   <style>
     :root {
@@ -15,7 +15,7 @@
       --bg-card: #1F2630;
       --accent: #FF6D00;
       --accent-hover: #FF8F00;
-      --accent-glow: rgba(255, 109, 0, 0.35);
+      --accent-glow: rgba(255, 109, 0, 0.38);
       --text-main: #F0F6FC;
       --text-muted: #8B949E;
       --border: #30363D;
@@ -278,7 +278,7 @@
       padding: 6px 12px;
       border-radius: 8px;
       letter-spacing: 1px;
-      min-width: 78px;
+      min-width: 84px;
       text-align: center;
     }
 
@@ -299,7 +299,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -315,14 +315,14 @@
       background: var(--bg-panel);
       border: 2px solid var(--accent);
       border-radius: 16px;
-      max-width: 460px;
+      max-width: 470px;
       width: 100%;
       padding: 22px;
     }
 
     .modal-box h3 {
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .form-group {
@@ -344,6 +344,15 @@
       background: #0D1117;
       color: #FFFFFF;
       font-size: 0.9rem;
+    }
+
+    .cloud-badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(46, 160, 67, 0.18);
+      color: #3FB950;
+      border: 1px solid rgba(46, 160, 67, 0.4);
     }
 
     footer {
@@ -369,14 +378,14 @@
       <div class="brand-icon">🧙♂️</div>
       <div class="brand-info">
         <h1>ELMAGO<span>EDUIPTV</span></h1>
-        <p>Descargador Directo MediaFire &amp; APK por Código · Smart TV &amp; PWA</p>
+        <p>Descargador Global por Códigos · MediaFire &amp; APK · Smart TV &amp; PWA</p>
       </div>
     </div>
 
     <div class="header-btns">
       <button class="btn-orange" id="btn-install" style="display:none;" onclick="installPWA()">📲 Instalar App PWA</button>
-      <button class="btn-dark" onclick="openAdminModal()">➕ Probar Código Local</button>
-      <button class="btn-dark" onclick="resetOfficialCodes()">🔄 Actualizar Lista Oficial</button>
+      <button class="btn-orange" onclick="openAdminModal()">➕ Publicar Código en la Nube</button>
+      <button class="btn-dark" onclick="loadCloudCodes()">🔄 Sincronizar Nube</button>
     </div>
   </header>
 
@@ -384,10 +393,10 @@
     <section class="panel">
       <div class="panel-title">
         <span>🔢 INGRESA EL CÓDIGO O ENLACE MEDIAFIRE</span>
-        <span style="font-size:0.75rem; color:var(--text-muted);">Smart TV OK</span>
+        <span class="cloud-badge" id="sync-status">☁️ Nube Lista</span>
       </div>
 
-      <input type="text" id="code-input" class="code-display" placeholder="Ej: 10001" autocomplete="off" />
+      <input type="text" id="code-input" class="code-display" placeholder="Ej: 7304951" autocomplete="off" />
 
       <div class="keypad">
         <button class="key-btn" onclick="pressKey('1')">1</button>
@@ -411,12 +420,12 @@
 
     <section class="panel">
       <div class="panel-title">
-        <span>📦 CÓDIGOS PÚBLICOS ACTIVOS</span>
-        <span id="total-codes" style="font-size:0.8rem; color:var(--text-muted);">0 códigos</span>
+        <span>📦 CÓDIGOS PÚBLICOS EN LA NUBE</span>
+        <span id="total-codes" style="font-size:0.8rem; color:var(--text-muted);">Cargando...</span>
       </div>
 
       <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
-        Escribe el código numérico o selecciona una app de la lista para abrir directamente su archivo en MediaFire o descarga APK:
+        Todos los códigos registrados aquí funcionan en cualquier Smart TV, TV Box o celular del mundo:
       </p>
 
       <div class="codes-list" id="codes-list"></div>
@@ -425,39 +434,42 @@
 
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-box">
-      <h3>➕ Probar Código en este Dispositivo</h3>
-      <p style="font-size:0.78rem; color:#8B949E; margin-bottom:10px;">
-        Nota: Para que el código funcione en todos los televisores de tus clientes, agrégalo dentro de <strong>DEFAULT_CODES</strong> en tu archivo <code>index.html</code> de GitHub.
+      <h3>➕ Publicar Código Global (Para Todos los TV)</h3>
+      <p style="font-size:0.78rem; color:#8B949E; margin-bottom:12px;">
+        El código y enlace de MediaFire que guardes aquí se sincronizarán en la nube para que cualquier persona pueda usarlo desde su televisor.
       </p>
       <div class="form-group">
-        <label>Código Numérico (ej. 55880)</label>
-        <input type="text" id="new-code" placeholder="55880" maxlength="8" />
+        <label>Código Numérico (ej. 7304951 o el que desees)</label>
+        <input type="text" id="new-code" placeholder="7304951" maxlength="10" />
       </div>
       <div class="form-group">
-        <label>Nombre de la Aplicación</label>
-        <input type="text" id="new-name" placeholder="Ej: Nébula Player APK" />
+        <label>Nombre de la Aplicación / Archivo</label>
+        <input type="text" id="new-name" placeholder="Ej: Nébula Player APK v5.0" />
       </div>
       <div class="form-group">
-        <label>Enlace de MediaFire o .APK</label>
-        <input type="url" id="new-url" placeholder="https://www.mediafire.com/file/xxxxxx/app.apk/file" />
+        <label>Enlace de MediaFire o Descarga Directa .APK</label>
+        <input type="url" id="new-url" placeholder="https://www.mediafire.com/file/xxxxxxx/app.apk/file" />
       </div>
       <div class="form-group">
-        <label>Descripción (Opcional)</label>
+        <label>Descripción corta (Opcional)</label>
         <input type="text" id="new-meta" placeholder="MediaFire · Android TV / Móvil" />
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
         <button class="btn-dark" onclick="closeAdminModal()">Cancelar</button>
-        <button class="btn-orange" onclick="saveNewCode()">Guardar Local</button>
+        <button class="btn-orange" id="btn-save-cloud" onclick="saveCloudCode()">☁️ Guardar para Todos</button>
       </div>
     </div>
   </div>
 
   <footer>
-    <strong>ELMAGOEDUIPTV</strong> · Sistema PWA &amp; Descargador Directo por Códigos · Creado por <strong>EDWARD FERNANDEZ MAYTA</strong>
+    <strong>ELMAGOEDUIPTV</strong> · Sistema PWA &amp; Códigos Globales MediaFire · Creado por <strong>EDWARD FERNANDEZ MAYTA</strong>
   </footer>
 
   <script>
+    // PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT (termina en /exec)
+    const CLOUD_API_URL = "PEGA_AQUI_TU_ENLACE_DE_GOOGLE_APPS_SCRIPT";
+
     const manifestData = {
       name: "ELMAGOEDUIPTV Downloader",
       short_name: "ELMAGOEDUIPTV",
@@ -489,9 +501,6 @@
       }
     }
 
-    // =========================================================================
-    // AQUÍ DEBES AGREGAR TUS CÓDIGOS Y ENLACES DE MEDIAFIRE PARA QUE TODOS LOS VEAN
-    // =========================================================================
     const DEFAULT_CODES = [
       {
         code: "10001",
@@ -511,17 +520,39 @@
         meta: "Descarga Directa · TV Box",
         url: "https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.1-Omega-arm64-v8a.apk"
       }
-      // EJEMPLO PARA AGREGAR TU ENLACE DE MEDIAFIRE:
-      // ,{
-      //   code: "40400",
-      //   name: "Mi App IPTV MediaFire",
-      //   meta: "Alojado en MediaFire",
-      //   url: "https://www.mediafire.com/file/TU_CODIGO_AQUI/mi_app.apk/file"
-      // }
     ];
 
-    let localExtras = JSON.parse(localStorage.getItem("elmago_extra_codes")) || [];
-    let appCodes = [...DEFAULT_CODES, ...localExtras];
+    let appCodes = [...DEFAULT_CODES];
+
+    function normalizeUrl(input) {
+      let clean = input.trim();
+      if (clean.startsWith("mediafire.com") || clean.startsWith("www.mediafire.com")) {
+        clean = "https://" + clean;
+      }
+      return clean;
+    }
+
+    async function loadCloudCodes() {
+      const syncEl = document.getElementById("sync-status");
+      if (!CLOUD_API_URL || CLOUD_API_URL.includes("PEGA_AQUI")) {
+        syncEl.textContent = "⚠️ Modo Local (Falta URL Nube)";
+        renderCodes();
+        return;
+      }
+
+      syncEl.textContent = "⏳ Sincronizando...";
+      try {
+        const res = await fetch(CLOUD_API_URL);
+        const data = await res.json();
+        if (data.status === "ok" && Array.isArray(data.codes)) {
+          appCodes = [...data.codes, ...DEFAULT_CODES];
+          syncEl.textContent = "☁️ Conectado en Vivo";
+        }
+      } catch (err) {
+        syncEl.textContent = "⚠️ Error de red (Mostrando base)";
+      }
+      renderCodes();
+    }
 
     function renderCodes() {
       const list = document.getElementById("codes-list");
@@ -568,14 +599,6 @@
       input.value = input.value.slice(0, -1);
     }
 
-    function normalizeUrl(input) {
-      let clean = input.trim();
-      if (clean.startsWith("mediafire.com") || clean.startsWith("www.mediafire.com")) {
-        clean = "https://" + clean;
-      }
-      return clean;
-    }
-
     function executeDownload() {
       const raw = document.getElementById("code-input").value.trim();
       const statusBox = document.getElementById("status-box");
@@ -610,8 +633,8 @@
           window.location.assign(directUrl);
         } else {
           statusBox.innerHTML = `
-            <div style="color:#FF7B72; font-weight:800;">❌ El código "${raw}" no está registrado.</div>
-            <div style="font-size:0.8rem; color:#8B949E; margin-top:4px;">Verifica el número o pega el enlace completo de MediaFire.</div>
+            <div style="color:#FF7B72; font-weight:800;">❌ El código "${raw}" aún no está registrado en tu base de datos.</div>
+            <div style="font-size:0.8rem; color:#8B949E; margin-top:4px;">Pulsa "➕ Publicar Código en la Nube" para registrar este código y asignarle su enlace de MediaFire.</div>
           `;
         }
       }
@@ -625,44 +648,55 @@
       document.getElementById("admin-modal").classList.remove("open");
     }
 
-    function saveNewCode() {
+    async function saveCloudCode() {
       const code = document.getElementById("new-code").value.trim();
       const name = document.getElementById("new-name").value.trim();
       const url = normalizeUrl(document.getElementById("new-url").value);
-      const meta = document.getElementById("new-meta").value.trim();
+      const meta = document.getElementById("new-meta").value.trim() || "MediaFire / APK";
 
       if (!code || !name || !url) {
         alert("⚠️ Completa el código, el nombre y el enlace de MediaFire.");
         return;
       }
 
-      localExtras = localExtras.filter(c => c.code !== code);
-      localExtras.unshift({ code, name, url, meta: meta || "MediaFire / APK" });
-      localStorage.setItem("elmago_extra_codes", JSON.stringify(localExtras));
-      appCodes = [...DEFAULT_CODES, ...localExtras];
-      renderCodes();
-      closeAdminModal();
+      if (!CLOUD_API_URL || CLOUD_API_URL.includes("PEGA_AQUI")) {
+        alert("⚠️ Primero pega tu enlace de Google Apps Script en CLOUD_API_URL dentro de index.html para guardar en la nube.");
+        return;
+      }
 
-      document.getElementById("new-code").value = "";
-      document.getElementById("new-name").value = "";
-      document.getElementById("new-url").value = "";
-      document.getElementById("new-meta").value = "";
-      alert(`✅ Código ${code} guardado en este dispositivo.`);
-    }
+      const btn = document.getElementById("btn-save-cloud");
+      btn.textContent = "⏳ Guardando en la nube...";
+      btn.disabled = true;
 
-    function resetOfficialCodes() {
-      localStorage.removeItem("elmago_extra_codes");
-      localExtras = [];
-      appCodes = [...DEFAULT_CODES];
-      renderCodes();
-      alert("✅ Lista oficial actualizada.");
+      try {
+        const query = `${CLOUD_API_URL}?action=add&code=${encodeURIComponent(code)}&name=${encodeURIComponent(name)}&url=${encodeURIComponent(url)}&meta=${encodeURIComponent(meta)}`;
+        const res = await fetch(query);
+        const data = await res.json();
+
+        if (data.status === "ok") {
+          alert(`✅ ¡Código ${code} publicado en la nube! Ya funciona en todos los televisores y celulares.`);
+          closeAdminModal();
+          document.getElementById("new-code").value = "";
+          document.getElementById("new-name").value = "";
+          document.getElementById("new-url").value = "";
+          document.getElementById("new-meta").value = "";
+          await loadCloudCodes();
+        } else {
+          alert("❌ Error al guardar: " + (data.message || "Intenta de nuevo"));
+        }
+      } catch (e) {
+        alert("❌ No se pudo conectar con Google Sheets. Verifica los permisos del Apps Script.");
+      } finally {
+        btn.textContent = "☁️ Guardar para Todos";
+        btn.disabled = false;
+      }
     }
 
     document.getElementById("code-input").addEventListener("keydown", (e) => {
       if (e.key === "Enter") executeDownload();
     });
 
-    renderCodes();
+    loadCloudCodes();
   </script>
 </body>
 </html>
