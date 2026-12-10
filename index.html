@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ELMAGOEDUIPTV - Downloader</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
   <meta name="theme-color" content="#ff6b00" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
@@ -14,6 +15,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      padding-bottom: 70px;
     }
     header {
       background: #161b22;
@@ -21,6 +23,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       border-bottom: 2px solid #ff6b00;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 800; color: #ff6b00; }
@@ -34,12 +38,23 @@
       padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
     }
     .btn-admin:hover, .btn-admin:focus { border-color: #ff6b00; outline: none; }
+    .btn-pwa-install {
+      display: none;
+      background: #22c55e;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
 
     .main-container {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
-      padding: 20px;
+      padding: 20px 20px 12px 20px;
       max-width: 1100px;
       width: 100%;
       margin: 0 auto;
@@ -128,6 +143,101 @@
       border-radius: 6px;
       font-weight: bold;
       font-size: 0.95rem;
+    }
+
+    /* BARRA COMPACTA DE DONACIÓN YAPE + SOPORTE WHATSAPP */
+    .support-bar {
+      max-width: 1060px;
+      width: calc(100% - 40px);
+      margin: 6px auto 20px auto;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .yape-box {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .yape-badge {
+      background: #742284;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .yape-text {
+      font-size: 0.88rem;
+      color: #e6edf3;
+    }
+    .yape-number {
+      font-weight: 800;
+      color: #d8b4fe;
+      font-size: 0.98rem;
+      letter-spacing: 1px;
+    }
+    .btn-copy-yape {
+      background: #21262d;
+      color: #e6edf3;
+      border: 1px solid #742284;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-copy-yape:hover, .btn-copy-yape:focus {
+      background: #742284;
+      color: #fff;
+      outline: none;
+    }
+    .btn-whatsapp-inline {
+      background: #25d366;
+      color: #0d1117;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-whatsapp-inline:hover, .btn-whatsapp-inline:focus {
+      background: #20bd5a;
+      outline: 2px solid #fff;
+    }
+
+    /* BOTÓN FLOTANTE DE WHATSAPP */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #25d366;
+      color: #0d1117;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 11px 16px;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 900;
+    }
+    .whatsapp-float:hover, .whatsapp-float:focus {
+      transform: scale(1.04);
+      outline: 2px solid #fff;
     }
 
     /* NAVEGADOR INTEGRADO ABAJO (ESTILO DOWNLOADER) */
@@ -239,8 +349,9 @@
 
   <header>
     <div class="brand">⚡ ELMAGOEDUIPTV</div>
-    <div style="display:flex; gap:10px; align-items:center;">
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
       <span id="cloud-status" class="status-badge">Conectando...</span>
+      <button id="btn-install-pwa" class="btn-pwa-install" onclick="installPWA()">📲 Instalar App</button>
       <button class="btn-admin" onclick="openAdminModal()">+ Código</button>
     </div>
   </header>
@@ -275,6 +386,23 @@
       <div id="featured-list"></div>
     </div>
   </div>
+
+  <!-- APARTADO COMPACTO DE DONACIÓN YAPE Y BOTÓN WHATSAPP -->
+  <div class="support-bar">
+    <div class="yape-box">
+      <span class="yape-badge">💜 YAPE</span>
+      <span class="yape-text">Apoya el proyecto: <span class="yape-number">974 869 839</span></span>
+      <button type="button" class="btn-copy-yape" id="btn-copy-yape" onclick="copyYapeNumber()">📋 Copiar número</button>
+    </div>
+    <a class="btn-whatsapp-inline" href="https://wa.me/51974869839?text=Hola%20ELMAGOEDUIPTV,%20necesito%20ayuda%20o%20informaci%C3%B3n" target="_blank" rel="noopener">
+      💬 WhatsApp Directo
+    </a>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a class="whatsapp-float" href="https://wa.me/51974869839?text=Hola%20ELMAGOEDUIPTV,%20te%20escribo%20desde%20tu%20App" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    💬 WhatsApp
+  </a>
 
   <!-- NAVEGADOR INFERIOR TIPO DOWNLOADER (MEDIAFIRE) -->
   <section id="browser-section">
@@ -329,7 +457,7 @@
 
   <script>
     // ⚠️ PEGA AQUÍ TU ENLACE REAL DE GOOGLE APPS SCRIPT:
-    const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbw4kIA0G0bSOpc0Mg_V1HWcwEChGhIjjgoa3Kx1ov9OLRnUc4loc9roNl3U580A88a2PA/exec";
+    const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbwnghf1hPIy47TSye3jJecos1t9zIuOwoA0R8Yl33dGNrF48E29TIlJIhszxKitfIcQiQ/exec";
 
     // NOMBRES EXACTOS DE TUS 3 APPS MODELO EN GOOGLE SHEETS
     const MODEL_NAMES = [
@@ -338,7 +466,6 @@
       "MAGMA PLAYER"
     ];
 
-    // Respaldo inicial mientras conecta con tu base de datos
     let allCodes = [
       { code: "0000001", name: "FILM APP V5", url: "", meta: "Cargando de la nube..." },
       { code: "0000002", name: "MOVIE PLUS", url: "", meta: "Cargando de la nube..." },
@@ -348,6 +475,56 @@
     let currentActiveUrl = "";
     let currentActiveName = "";
     let progressTimer = null;
+    let deferredPrompt = null;
+
+    // COPIAR NÚMERO DE YAPE
+    function copyYapeNumber() {
+      const yapeNum = "974869839";
+      const btn = document.getElementById("btn-copy-yape");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(yapeNum).then(() => {
+          btn.textContent = "✅ ¡Copiado!";
+          setTimeout(() => { btn.textContent = "📋 Copiar número"; }, 2200);
+        }).catch(() => fallbackCopyYape(yapeNum, btn));
+      } else {
+        fallbackCopyYape(yapeNum, btn);
+      }
+    }
+
+    function fallbackCopyYape(text, btn) {
+      const temp = document.createElement("input");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      btn.textContent = "✅ ¡Copiado!";
+      setTimeout(() => { btn.textContent = "📋 Copiar número"; }, 2200);
+    }
+
+    // REGISTRO DE PWA Y BOTÓN DE INSTALACIÓN
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btnPwa = document.getElementById("btn-install-pwa");
+      if (btnPwa) btnPwa.style.display = "inline-block";
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") {
+        document.getElementById("btn-install-pwa").style.display = "none";
+      }
+      deferredPrompt = null;
+    }
 
     // Filtra y dibuja SOLO las 3 apps modelo desde tu base de datos
     function renderFeaturedModels() {
