@@ -2,596 +2,386 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#E65100" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>ELMAGOEDUIPTV — Códigos Globales MediaFire & APK</title>
-  <link id="pwa-manifest" rel="manifest" href="" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELMAGOEDUIPTV - Downloader</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff6b00" />
   <style>
-    :root {
-      --bg-dark: #0D1117;
-      --bg-panel: #161B22;
-      --bg-card: #1F2630;
-      --accent: #FF6D00;
-      --accent-hover: #FF8F00;
-      --accent-glow: rgba(255, 109, 0, 0.38);
-      --text-main: #F0F6FC;
-      --text-muted: #8B949E;
-      --border: #30363D;
-      --success: #2EA043;
-      --danger: #F85149;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background: #0d1117;
+      color: #ffffff;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-
     header {
-      background: var(--bg-panel);
-      border-bottom: 3px solid var(--accent);
-      padding: 14px 24px;
+      background: #161b22;
+      padding: 14px 20px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-    }
-
-    .brand {
-      display: flex;
       align-items: center;
-      gap: 12px;
+      border-bottom: 2px solid #ff6b00;
     }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 800; color: #ff6b00; }
+    .status-badge {
+      font-size: 0.8rem; padding: 4px 10px; border-radius: 20px;
+      background: #21262d; color: #8b949e;
+    }
+    .status-badge.online { background: rgba(46, 160, 67, 0.2); color: #3fb950; border: 1px solid #3fb950; }
+    .btn-admin {
+      background: #21262d; color: #fff; border: 1px solid #30363d;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+    }
+    .btn-admin:hover, .btn-admin:focus { border-color: #ff6b00; outline: none; }
 
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      background: linear-gradient(135deg, var(--accent), #D84315);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 4px 12px var(--accent-glow);
-    }
-
-    .brand-info h1 {
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      color: #FFFFFF;
-    }
-
-    .brand-info h1 span {
-      color: var(--accent);
-    }
-
-    .brand-info p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .header-btns {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    button, .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-    }
-
-    button:focus, input:focus, .key-btn:focus, .app-card:focus, a:focus {
-      outline: 3px solid #FFFFFF;
-      outline-offset: 2px;
-      box-shadow: 0 0 18px var(--accent-glow);
-    }
-
-    .btn-orange {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-    .btn-orange:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-dark {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1.5px solid var(--border);
-    }
-    .btn-dark:hover {
-      border-color: var(--accent);
-    }
-
-    .container {
-      max-width: 1250px;
-      width: 100%;
-      margin: 24px auto;
-      padding: 0 20px;
+    .main-container {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
-      flex: 1;
-    }
-
-    @media (max-width: 900px) {
-      .container {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .panel {
-      background: var(--bg-panel);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .panel-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .code-display {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 20px;
+      max-width: 1100px;
       width: 100%;
-      background: #090C10;
-      border: 2px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #FFFFFF;
-      text-align: center;
-      letter-spacing: 3px;
-      margin-bottom: 16px;
+      margin: 0 auto;
+    }
+    @media (max-width: 768px) {
+      .main-container { grid-template-columns: 1fr; }
     }
 
-    .code-display::placeholder {
-      color: #484F58;
-      letter-spacing: 1px;
-      font-size: 1.05rem;
+    .downloader-box, .featured-box {
+      background: #161b22;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid #30363d;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
+    .downloader-box h2, .featured-box h2 { font-size: 1.1rem; color: #e6edf3; }
+    .featured-box h2 { display: flex; justify-content: space-between; align-items: center; }
+    .featured-box span.hint { font-size: 0.78rem; color: #8b949e; font-weight: normal; }
+
+    .input-group { display: flex; gap: 8px; }
+    #code-input {
+      flex: 1;
+      background: #0d1117;
+      border: 2px solid #30363d;
+      color: #ff6b00;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      letter-spacing: 3px;
+    }
+    #code-input:focus { border-color: #ff6b00; outline: none; }
+    .btn-go {
+      background: #ff6b00;
+      color: #fff;
+      border: none;
+      padding: 0 24px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-go:hover, .btn-go:focus { background: #ff8533; outline: 2px solid #fff; }
 
     .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
     }
-
-    .key-btn {
-      background: var(--bg-card);
-      color: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 1.35rem;
-      font-weight: 800;
+    .key {
+      background: #21262d;
+      color: #fff;
+      border: 1px solid #30363d;
+      padding: 14px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-radius: 8px;
       cursor: pointer;
     }
-
-    .key-btn:hover {
-      background: #28313E;
-      border-color: var(--accent);
-    }
-
-    .key-btn.action-clear {
-      background: rgba(248, 81, 73, 0.16);
-      color: #FF7B72;
-      border-color: rgba(248, 81, 73, 0.4);
-      font-size: 1rem;
-    }
-
-    .key-btn.action-del {
-      background: rgba(255, 109, 0, 0.16);
-      color: var(--accent);
-      border-color: rgba(255, 109, 0, 0.4);
-      font-size: 1rem;
-    }
-
-    .go-btn {
-      width: 100%;
-      padding: 16px;
-      font-size: 1.15rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-      background: linear-gradient(135deg, var(--accent), #E65100);
-      color: #FFFFFF;
-      border-radius: 12px;
-      box-shadow: 0 6px 20px var(--accent-glow);
-    }
-
-    .status-box {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #0D1117;
-      border: 1.5px solid var(--border);
-      display: none;
-    }
-
-    .status-box.show {
-      display: block;
-    }
-
-    .codes-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 460px;
-      overflow-y: auto;
-    }
+    .key:hover, .key:focus { background: #ff6b00; border-color: #ff6b00; outline: none; }
+    .key.action { background: #30363d; font-size: 0.95rem; }
 
     .app-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      padding: 12px 15px;
+      border-radius: 10px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .app-card:hover {
-      border-color: var(--accent);
-      background: #252E3B;
-    }
-
-    .app-code-badge {
-      background: var(--accent);
-      color: #FFFFFF;
-      font-weight: 900;
-      font-size: 0.95rem;
-      padding: 6px 12px;
-      border-radius: 8px;
-      letter-spacing: 1px;
-      min-width: 84px;
-      text-align: center;
-    }
-
-    .app-details {
-      flex: 1;
-    }
-
-    .app-details h4 {
-      font-size: 0.95rem;
-      color: #FFFFFF;
-    }
-
-    .app-details span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--bg-panel);
-      border: 2px solid var(--accent);
-      border-radius: 16px;
-      max-width: 470px;
-      width: 100%;
-      padding: 22px;
-    }
-
-    .modal-box h3 {
-      color: var(--accent);
+      cursor: pointer;
+      transition: 0.2s;
       margin-bottom: 10px;
     }
-
-    .form-group {
-      margin-bottom: 12px;
+    .app-card:hover, .app-card:focus { border-color: #ff6b00; transform: translateY(-2px); outline: none; }
+    .app-info h3 { font-size: 1rem; color: #fff; }
+    .app-info p { font-size: 0.8rem; color: #8b949e; margin-top: 2px; }
+    .app-code-tag {
+      background: rgba(255, 107, 0, 0.15);
+      color: #ff6b00;
+      border: 1px solid #ff6b00;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.95rem;
     }
 
-    .form-group label {
-      display: block;
+    /* NAVEGADOR INTEGRADO ABAJO (ESTILO DOWNLOADER) */
+    #browser-section {
+      display: none;
+      flex-direction: column;
+      margin: 0 20px 25px 20px;
+      max-width: 1060px;
+      width: calc(100% - 40px);
+      align-self: center;
+      background: #161b22;
+      border: 2px solid #ff6b00;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .browser-toolbar {
+      background: #21262d;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      border-bottom: 1px solid #30363d;
+    }
+    .browser-title { font-weight: bold; color: #ff6b00; font-size: 0.95rem; }
+    .browser-url {
+      flex: 1;
+      min-width: 180px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      color: #8b949e;
+      padding: 6px 10px;
+      border-radius: 6px;
       font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
     }
-
-    .form-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: #0D1117;
-      color: #FFFFFF;
-      font-size: 0.9rem;
-    }
-
-    .cloud-badge {
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 20px;
-      background: rgba(46, 160, 67, 0.18);
-      color: #3FB950;
-      border: 1px solid rgba(46, 160, 67, 0.4);
-    }
-
-    footer {
-      background: var(--bg-panel);
-      border-top: 2px solid var(--accent);
-      text-align: center;
-      padding: 14px 20px;
-      margin-top: auto;
+    .btn-browser {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 700;
       font-size: 0.85rem;
-      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .btn-install-trigger { background: #22c55e; color: #fff; }
+    .btn-ext { background: #2563eb; color: #fff; }
+    .btn-close-browser { background: #da3633; color: #fff; }
+    .browser-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      background: #fff;
+    }
+    #mediafire-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .frame-fallback-bar {
+      background: #161b22;
+      color: #c9d1d9;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      text-align: center;
+      border-top: 1px solid #30363d;
     }
 
-    footer strong {
-      color: #FFFFFF;
-      letter-spacing: 0.5px;
+    /* Modales (Admin e Instalación) */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      justify-content: center; align-items: center; padding: 20px; z-index: 9999;
+    }
+    .modal-content {
+      background: #161b22; border: 1px solid #30363d; padding: 24px;
+      border-radius: 14px; width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-content input {
+      background: #0d1117; border: 1px solid #30363d; color: #fff; padding: 10px; border-radius: 8px; width: 100%;
+    }
+    .code-gen-row { display: flex; gap: 8px; align-items: center; }
+    #new-code {
+      color: #ff6b00; font-weight: bold; font-size: 1.15rem; letter-spacing: 2px; text-align: center;
+    }
+    .btn-regen {
+      background: #21262d; color: #fff; border: 1px solid #30363d;
+      padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 1.1rem;
+    }
+    .btn-regen:hover { border-color: #ff6b00; }
+
+    /* Barra de progreso instalación */
+    .progress-track {
+      background: #0d1117;
+      border-radius: 8px;
+      height: 18px;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #30363d;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #ff6b00, #22c55e);
+      height: 100%;
+      width: 0%;
+      transition: width 0.35s ease;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="brand">
-      <div class="brand-icon">🧙♂️</div>
-      <div class="brand-info">
-        <h1>ELMAGO<span>EDUIPTV</span></h1>
-        <p>Descargador Global por Códigos · MediaFire &amp; APK · Smart TV &amp; PWA</p>
-      </div>
-    </div>
-
-    <div class="header-btns">
-      <button class="btn-orange" id="btn-install" style="display:none;" onclick="installPWA()">📲 Instalar App PWA</button>
-      <button class="btn-orange" onclick="openAdminModal()">➕ Publicar Código en la Nube</button>
-      <button class="btn-dark" onclick="loadCloudCodes()">🔄 Sincronizar Nube</button>
+    <div class="brand">⚡ ELMAGOEDUIPTV</div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <span id="cloud-status" class="status-badge">Conectando...</span>
+      <button class="btn-admin" onclick="openAdminModal()">+ Código</button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="panel">
-      <div class="panel-title">
-        <span>🔢 INGRESA EL CÓDIGO O ENLACE MEDIAFIRE</span>
-        <span class="cloud-badge" id="sync-status">☁️ Nube Lista</span>
+  <div class="main-container">
+    <!-- Panel Izquierdo: Teclado Numérico e Ingreso de Código -->
+    <div class="downloader-box">
+      <h2>Ingresa tu código de descarga</h2>
+      <div class="input-group">
+        <input type="text" id="code-input" placeholder="Ej: 4829104" inputmode="numeric" />
+        <button class="btn-go" onclick="executeDownload()">GO</button>
       </div>
-
-      <input type="text" id="code-input" class="code-display" placeholder="Ej: 7304951" autocomplete="off" />
-
       <div class="keypad">
-        <button class="key-btn" onclick="pressKey('1')">1</button>
-        <button class="key-btn" onclick="pressKey('2')">2</button>
-        <button class="key-btn" onclick="pressKey('3')">3</button>
-        <button class="key-btn" onclick="pressKey('4')">4</button>
-        <button class="key-btn" onclick="pressKey('5')">5</button>
-        <button class="key-btn" onclick="pressKey('6')">6</button>
-        <button class="key-btn" onclick="pressKey('7')">7</button>
-        <button class="key-btn" onclick="pressKey('8')">8</button>
-        <button class="key-btn" onclick="pressKey('9')">9</button>
-        <button class="key-btn action-clear" onclick="clearCode()">LIMPIAR</button>
-        <button class="key-btn" onclick="pressKey('0')">0</button>
-        <button class="key-btn action-del" onclick="deleteLast()">⌫ BORRAR</button>
+        <button class="key" onclick="pressKey('1')">1</button>
+        <button class="key" onclick="pressKey('2')">2</button>
+        <button class="key" onclick="pressKey('3')">3</button>
+        <button class="key" onclick="pressKey('4')">4</button>
+        <button class="key" onclick="pressKey('5')">5</button>
+        <button class="key" onclick="pressKey('6')">6</button>
+        <button class="key" onclick="pressKey('7')">7</button>
+        <button class="key" onclick="pressKey('8')">8</button>
+        <button class="key" onclick="pressKey('9')">9</button>
+        <button class="key action" onclick="clearCode()">Limpiar</button>
+        <button class="key" onclick="pressKey('0')">0</button>
+        <button class="key action" onclick="deleteLast()">⌫</button>
       </div>
+    </div>
 
-      <button class="go-btn" onclick="executeDownload()">🚀 ABRIR MEDIAFIRE / DESCARGAR</button>
+    <!-- Panel Derecho: SOLO LAS 3 APPS MODELO DE TU BASE DE DATOS -->
+    <div class="featured-box">
+      <h2>Apps Destacadas <span class="hint">Toca para abrir</span></h2>
+      <div id="featured-list"></div>
+    </div>
+  </div>
 
-      <div class="status-box" id="status-box"></div>
-    </section>
+  <!-- NAVEGADOR INFERIOR TIPO DOWNLOADER (MEDIAFIRE) -->
+  <section id="browser-section">
+    <div class="browser-toolbar">
+      <span class="browser-title" id="browser-app-name">🌐 Navegador MediaFire</span>
+      <input type="text" id="browser-url-bar" class="browser-url" readonly />
+      <button class="btn-browser btn-install-trigger" onclick="triggerInstallScreen()">📥 Descargar / Instalar</button>
+      <button class="btn-browser btn-ext" id="btn-open-external">↗️ Abrir Externo</button>
+      <button class="btn-browser btn-close-browser" onclick="closeBrowser()">✕ Cerrar</button>
+    </div>
+    <div class="browser-frame-wrap">
+      <iframe id="mediafire-frame" src="" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups"></iframe>
+    </div>
+    <div class="frame-fallback-bar">
+      Tras pulsar descargar en MediaFire (o si la página no carga arriba), pulsa <strong>"📥 Descargar / Instalar"</strong> para lanzar el asistente de instalación.
+    </div>
+  </section>
 
-    <section class="panel">
-      <div class="panel-title">
-        <span>📦 CÓDIGOS PÚBLICOS EN LA NUBE</span>
-        <span id="total-codes" style="font-size:0.8rem; color:var(--text-muted);">Cargando...</span>
+  <!-- PANTALLA DE DESCARGA E INSTALACIÓN TIPO DOWNLOADER -->
+  <div id="install-modal" class="modal">
+    <div class="modal-content" style="text-align:center; border:2px solid #22c55e;">
+      <div id="install-icon" style="font-size:44px;">⏳</div>
+      <h3 id="install-title" style="color:#ff6b00; font-size:1.2rem;">Preparando descarga...</h3>
+      <p id="install-status-text" style="color:#c9d1d9; font-size:0.9rem;">Conectando con MediaFire...</p>
+      <div class="progress-track">
+        <div id="install-progress" class="progress-fill"></div>
       </div>
-
-      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
-        Todos los códigos registrados aquí funcionan en cualquier Smart TV, TV Box o celular del mundo:
-      </p>
-
-      <div class="codes-list" id="codes-list"></div>
-    </section>
-  </main>
-
-  <div class="modal-backdrop" id="admin-modal">
-    <div class="modal-box">
-      <h3>➕ Publicar Código Global (Para Todos los TV)</h3>
-      <p style="font-size:0.78rem; color:#8B949E; margin-bottom:12px;">
-        El código y enlace de MediaFire que guardes aquí se sincronizarán en la nube para que cualquier persona pueda usarlo desde su televisor.
-      </p>
-      <div class="form-group">
-        <label>Código Numérico (ej. 7304951 o el que desees)</label>
-        <input type="text" id="new-code" placeholder="7304951" maxlength="10" />
-      </div>
-      <div class="form-group">
-        <label>Nombre de la Aplicación / Archivo</label>
-        <input type="text" id="new-name" placeholder="Ej: Nébula Player APK v5.0" />
-      </div>
-      <div class="form-group">
-        <label>Enlace de MediaFire o Descarga Directa .APK</label>
-        <input type="url" id="new-url" placeholder="https://www.mediafire.com/file/xxxxxxx/app.apk/file" />
-      </div>
-      <div class="form-group">
-        <label>Descripción corta (Opcional)</label>
-        <input type="text" id="new-meta" placeholder="MediaFire · Android TV / Móvil" />
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
-        <button class="btn-dark" onclick="closeAdminModal()">Cancelar</button>
-        <button class="btn-orange" id="btn-save-cloud" onclick="saveCloudCode()">☁️ Guardar para Todos</button>
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button class="btn-admin" style="flex:1; padding:12px;" onclick="closeInstallModal()">Cancelar</button>
+        <button id="btn-direct-install" class="btn-go" style="flex:1; background:#22c55e; padding:12px; font-size:1rem; display:none;">📦 INSTALAR</button>
       </div>
     </div>
   </div>
 
-  <footer>
-    <strong>ELMAGOEDUIPTV</strong> · Sistema PWA &amp; Códigos Globales MediaFire · Creado por <strong>EDWARD FERNANDEZ MAYTA</strong>
-  </footer>
+  <!-- MODAL PARA AGREGAR CÓDIGOS AUTOMÁTICOS DE 7 DÍGITOS -->
+  <div id="admin-modal" class="modal">
+    <div class="modal-content">
+      <h3 style="color:#ff6b00;">Nuevo Código (7 Dígitos Auto)</h3>
+      <div class="code-gen-row">
+        <input type="text" id="new-code" placeholder="Código 7 dígitos" maxlength="7" />
+        <button type="button" class="btn-regen" title="Generar otro número" onclick="fillAutoCode()">🎲</button>
+      </div>
+      <input type="text" id="new-name" placeholder="Nombre de la App (ej: Magis TV)" />
+      <input type="text" id="new-url" placeholder="Enlace de MediaFire" />
+      <input type="text" id="new-meta" placeholder="Versión / Info (ej: v4.2 APK)" />
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
+        <button class="btn-admin" onclick="closeAdminModal()">Cancelar</button>
+        <button class="btn-go" id="btn-save-cloud" style="padding:8px 16px; font-size:0.95rem;" onclick="saveCloudCode()">Guardar</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    // PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT (termina en /exec)
-    const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbyURsRtHHGY4owbLKzN6-BkABQGlldktT12Og0tI0Fmil61o6Ts7YHdO8kEBTpTcvXA1Q/exec";
+    // ⚠️ PEGA AQUÍ TU ENLACE REAL DE GOOGLE APPS SCRIPT:
+    const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbw4kIA0G0bSOpc0Mg_V1HWcwEChGhIjjgoa3Kx1ov9OLRnUc4loc9roNl3U580A88a2PA/exec";
 
-    const manifestData = {
-      name: "ELMAGOEDUIPTV Downloader",
-      short_name: "ELMAGOEDUIPTV",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#0D1117",
-      theme_color: "#FF6D00",
-      icons: [{
-        src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23FF6D00'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white'>🧙♂️</text></svg>",
-        sizes: "192x192",
-        type: "image/svg+xml"
-      }]
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
-    document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(manifestBlob));
-
-    let deferredPrompt;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById('btn-install').style.display = 'inline-flex';
-    });
-
-    function installPWA() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt = null;
-        document.getElementById('btn-install').style.display = 'none';
-      }
-    }
-
-    const DEFAULT_CODES = [
-      {
-        code: "10001",
-        name: "Nébula Player Oficial Web/PWA",
-        meta: "Edición Perú · Smart TV & Móvil",
-        url: "https://fernandezmayta.github.io/NEBULAPLAYER/"
-      },
-      {
-        code: "20260",
-        name: "VLC Media Player (Android APK Oficial)",
-        meta: "Descarga Directa · VideoLAN",
-        url: "https://get.videolan.org/vlc-android/3.5.4/VLC-Android-3.5.4-arm64-v8a.apk"
-      },
-      {
-        code: "30300",
-        name: "Kodi Media Center (Android APK Oficial)",
-        meta: "Descarga Directa · TV Box",
-        url: "https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.1-Omega-arm64-v8a.apk"
-      }
+    // NOMBRES EXACTOS DE TUS 3 APPS MODELO EN GOOGLE SHEETS
+    const MODEL_NAMES = [
+      "FILM APP V5",
+      "MOVIE PLUS",
+      "MAGMA PLAYER"
     ];
 
-    let appCodes = [...DEFAULT_CODES];
+    // Respaldo inicial mientras conecta con tu base de datos
+    let allCodes = [
+      { code: "0000001", name: "FILM APP V5", url: "", meta: "Cargando de la nube..." },
+      { code: "0000002", name: "MOVIE PLUS", url: "", meta: "Cargando de la nube..." },
+      { code: "0000003", name: "MAGMA PLAYER", url: "", meta: "Cargando de la nube..." }
+    ];
 
-    function normalizeUrl(input) {
-      let clean = input.trim();
-      if (clean.startsWith("mediafire.com") || clean.startsWith("www.mediafire.com")) {
-        clean = "https://" + clean;
-      }
-      return clean;
-    }
+    let currentActiveUrl = "";
+    let currentActiveName = "";
+    let progressTimer = null;
 
-    async function loadCloudCodes() {
-      const syncEl = document.getElementById("sync-status");
-      if (!CLOUD_API_URL || CLOUD_API_URL.includes("PEGA_AQUI")) {
-        syncEl.textContent = "⚠️ Modo Local (Falta URL Nube)";
-        renderCodes();
-        return;
-      }
+    // Filtra y dibuja SOLO las 3 apps modelo desde tu base de datos
+    function renderFeaturedModels() {
+      const container = document.getElementById("featured-list");
+      container.innerHTML = "";
 
-      syncEl.textContent = "⏳ Sincronizando...";
-      try {
-        const res = await fetch(CLOUD_API_URL);
-        const data = await res.json();
-        if (data.status === "ok" && Array.isArray(data.codes)) {
-          appCodes = [...data.codes, ...DEFAULT_CODES];
-          syncEl.textContent = "☁️ Conectado en Vivo";
-        }
-      } catch (err) {
-        syncEl.textContent = "⚠️ Error de red (Mostrando base)";
-      }
-      renderCodes();
-    }
+      MODEL_NAMES.forEach(targetName => {
+        const app = allCodes.find(item =>
+          String(item.name).trim().toUpperCase().includes(targetName)
+        );
 
-    function renderCodes() {
-      const list = document.getElementById("codes-list");
-      list.innerHTML = "";
-      document.getElementById("total-codes").textContent = `${appCodes.length} códigos`;
-
-      appCodes.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "app-card";
-        card.tabIndex = 0;
-        card.innerHTML = `
-          <div class="app-code-badge">${item.code}</div>
-          <div class="app-details">
-            <h4>${item.name}</h4>
-            <span>${item.meta || "Enlace Directo / MediaFire"}</span>
-          </div>
-          <a href="${item.url}" class="btn btn-orange" style="padding:7px 12px; font-size:0.8rem;" onclick="event.stopPropagation();">🚀</a>
-        `;
-        card.onclick = () => {
-          document.getElementById("code-input").value = item.code;
-          executeDownload();
-        };
-        card.onkeydown = (e) => {
-          if (e.key === "Enter") {
-            document.getElementById("code-input").value = item.code;
+        if (app) {
+          const card = document.createElement("div");
+          card.className = "app-card";
+          card.tabIndex = 0;
+          card.innerHTML = `
+            <div class="app-info">
+              <h3>${app.name}</h3>
+              <p>${app.meta || "App Modelo • APK"}</p>
+            </div>
+            <span class="app-code-tag">${app.code}</span>
+          `;
+          card.onclick = () => {
+            document.getElementById("code-input").value = app.code;
             executeDownload();
-          }
-        };
-        list.appendChild(card);
+          };
+          container.appendChild(card);
+        }
       });
     }
 
     function pressKey(num) {
-      document.getElementById("code-input").value += num;
-    }
-
-    function clearCode() {
-      document.getElementById("code-input").value = "";
-      document.getElementById("status-box").classList.remove("show");
+      const input = document.getElementById("code-input");
+      if (input.value.length < 10) input.value += num;
     }
 
     function deleteLast() {
@@ -599,93 +389,178 @@
       input.value = input.value.slice(0, -1);
     }
 
+    function clearCode() {
+      document.getElementById("code-input").value = "";
+      closeBrowser();
+    }
+
+    function normalizeUrl(url) {
+      let clean = url.trim();
+      if (clean && !clean.startsWith("http://") && !clean.startsWith("https://")) {
+        clean = "https://" + clean;
+      }
+      return clean;
+    }
+
     function executeDownload() {
-      const raw = document.getElementById("code-input").value.trim();
-      const statusBox = document.getElementById("status-box");
-      if (!raw) {
-        alert("⚠️ Ingresa un código numérico o un enlace de MediaFire.");
+      const entered = document.getElementById("code-input").value.trim();
+      if (!entered) return;
+
+      const found = allCodes.find(item => String(item.code).trim() === entered);
+      if (!found || !found.url) {
+        alert("❌ Código no encontrado o aún cargando: " + entered);
         return;
       }
 
-      const found = appCodes.find(c => c.code.toLowerCase() === raw.toLowerCase());
-      statusBox.classList.add("show");
+      openInBrowser(found.name, found.url);
+    }
 
-      if (found) {
-        statusBox.innerHTML = `
-          <div style="color:#3FB950; font-weight:800; margin-bottom:6px;">✅ Abriendo: ${found.name}</div>
-          <div style="font-size:0.8rem; color:#8B949E; margin-bottom:10px; word-break:break-all;">${found.url}</div>
-          <a id="direct-link-btn" href="${found.url}" class="btn btn-orange" style="width:100%;">
-            🚀 CONTINUAR A MEDIAFIRE / DESCARGAR (${found.code})
-          </a>
-        `;
-        document.getElementById("direct-link-btn").focus();
-        window.location.assign(found.url);
-      } else {
-        const directUrl = normalizeUrl(raw);
-        if (directUrl.startsWith("http://") || directUrl.startsWith("https://")) {
-          statusBox.innerHTML = `
-            <div style="color:#3FB950; font-weight:800; margin-bottom:6px;">🌐 Abriendo enlace directo...</div>
-            <a id="direct-link-btn" href="${directUrl}" class="btn btn-orange" style="width:100%;">
-              🚀 CONTINUAR AL ENLACE
-            </a>
-          `;
-          document.getElementById("direct-link-btn").focus();
-          window.location.assign(directUrl);
+    function openInBrowser(name, url) {
+      currentActiveName = name;
+      currentActiveUrl = normalizeUrl(url);
+      const section = document.getElementById("browser-section");
+      const frame = document.getElementById("mediafire-frame");
+      const urlBar = document.getElementById("browser-url-bar");
+      const title = document.getElementById("browser-app-name");
+
+      title.textContent = "🌐 " + name;
+      urlBar.value = currentActiveUrl;
+      frame.src = currentActiveUrl;
+
+      section.style.display = "flex";
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeBrowser() {
+      const section = document.getElementById("browser-section");
+      const frame = document.getElementById("mediafire-frame");
+      frame.src = "";
+      section.style.display = "none";
+    }
+
+    document.getElementById("btn-open-external").onclick = () => {
+      if (currentActiveUrl) {
+        window.open(currentActiveUrl, "_blank");
+        triggerInstallScreen();
+      }
+    };
+
+    function triggerInstallScreen() {
+      const modal = document.getElementById("install-modal");
+      const icon = document.getElementById("install-icon");
+      const title = document.getElementById("install-title");
+      const statusText = document.getElementById("install-status-text");
+      const bar = document.getElementById("install-progress");
+      const btnInstall = document.getElementById("btn-direct-install");
+
+      icon.textContent = "⏳";
+      title.textContent = "📦 " + (currentActiveName || "Aplicación APK");
+      statusText.textContent = "Iniciando descarga desde MediaFire...";
+      bar.style.width = "15%";
+      btnInstall.style.display = "none";
+      modal.style.display = "flex";
+
+      clearInterval(progressTimer);
+      let pct = 15;
+      progressTimer = setInterval(() => {
+        pct += 25;
+        if (pct >= 100) {
+          pct = 100;
+          bar.style.width = "100%";
+          icon.textContent = "✅";
+          statusText.innerHTML = "<strong>¡Descarga lista!</strong> Pulsa <b>INSTALAR</b> para abrir el paquete APK.";
+          btnInstall.style.display = "inline-block";
+          btnInstall.focus();
+          clearInterval(progressTimer);
         } else {
-          statusBox.innerHTML = `
-            <div style="color:#FF7B72; font-weight:800;">❌ El código "${raw}" aún no está registrado en tu base de datos.</div>
-            <div style="font-size:0.8rem; color:#8B949E; margin-top:4px;">Pulsa "➕ Publicar Código en la Nube" para registrar este código y asignarle su enlace de MediaFire.</div>
-          `;
+          bar.style.width = pct + "%";
         }
+      }, 500);
+    }
+
+    function closeInstallModal() {
+      clearInterval(progressTimer);
+      document.getElementById("install-modal").style.display = "none";
+    }
+
+    document.getElementById("btn-direct-install").onclick = () => {
+      if (currentActiveUrl) {
+        window.open(currentActiveUrl, "_blank");
+        setTimeout(closeInstallModal, 800);
+      }
+    };
+
+    function generateUnique7DigitCode() {
+      let randomCode;
+      let exists = true;
+      while (exists) {
+        randomCode = String(Math.floor(1000000 + Math.random() * 9000000));
+        exists = allCodes.some(item => String(item.code) === randomCode);
+      }
+      return randomCode;
+    }
+
+    function fillAutoCode() {
+      document.getElementById("new-code").value = generateUnique7DigitCode();
+    }
+
+    async function loadCloudCodes() {
+      const badge = document.getElementById("cloud-status");
+      if (!CLOUD_API_URL || CLOUD_API_URL.includes("PEGA_AQUI")) {
+        badge.textContent = "Modo Local";
+        return;
+      }
+      try {
+        const res = await fetch(CLOUD_API_URL);
+        const data = await res.json();
+        if (data.status === "ok" && Array.isArray(data.codes)) {
+          allCodes = data.codes;
+          badge.textContent = "☁️ En Vivo";
+          badge.classList.add("online");
+          renderFeaturedModels();
+        }
+      } catch (e) {
+        badge.textContent = "Sin conexión nube";
       }
     }
 
     function openAdminModal() {
-      document.getElementById("admin-modal").classList.add("open");
+      fillAutoCode();
+      document.getElementById("admin-modal").style.display = "flex";
     }
 
     function closeAdminModal() {
-      document.getElementById("admin-modal").classList.remove("open");
+      document.getElementById("admin-modal").style.display = "none";
     }
 
-       async function saveCloudCode() {
-      const code = document.getElementById("new-code").value.trim();
+    async function saveCloudCode() {
+      const code = document.getElementById("new-code").value.trim() || generateUnique7DigitCode();
       const name = document.getElementById("new-name").value.trim();
       const url = normalizeUrl(document.getElementById("new-url").value);
-      const meta = document.getElementById("new-meta").value.trim() || "MediaFire / APK";
+      const meta = document.getElementById("new-meta").value.trim() || "APK";
 
-      if (!code || !name || !url) {
-        alert("⚠️ Completa el código, el nombre y el enlace de MediaFire.");
-        return;
-      }
-
-      if (!CLOUD_API_URL || CLOUD_API_URL.includes("PEGA_AQUI")) {
-        alert("⚠️ Primero pega tu enlace de Google Apps Script en CLOUD_API_URL.");
+      if (!name || !url) {
+        alert("⚠️ Completa el nombre y el enlace de MediaFire.");
         return;
       }
 
       const btn = document.getElementById("btn-save-cloud");
-      btn.textContent = "⏳ Guardando en la nube...";
+      btn.textContent = "Guardando...";
       btn.disabled = true;
 
       try {
         const query = `${CLOUD_API_URL}?action=add&code=${encodeURIComponent(code)}&name=${encodeURIComponent(name)}&url=${encodeURIComponent(url)}&meta=${encodeURIComponent(meta)}`;
         await fetch(query, { mode: "no-cors" });
-
-        alert(`✅ ¡Código ${code} publicado en la nube! Ya funciona en todos los televisores y celulares.`);
-        closeAdminModal();
-        document.getElementById("new-code").value = "";
+        alert(`✅ Guardado con el código automático: ${code}`);
         document.getElementById("new-name").value = "";
         document.getElementById("new-url").value = "";
         document.getElementById("new-meta").value = "";
-
-        setTimeout(() => {
-          loadCloudCodes();
-        }, 1200);
+        closeAdminModal();
+        setTimeout(loadCloudCodes, 1200);
       } catch (err) {
-        alert("❌ Error al guardar: " + err.message);
+        alert("❌ Error: " + err.message);
       } finally {
-        btn.textContent = "Guardar para Todos";
+        btn.textContent = "Guardar";
         btn.disabled = false;
       }
     }
@@ -694,8 +569,8 @@
       if (e.key === "Enter") executeDownload();
     });
 
+    renderFeaturedModels();
     loadCloudCodes();
   </script>
 </body>
 </html>
-
