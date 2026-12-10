@@ -648,7 +648,7 @@
       document.getElementById("admin-modal").classList.remove("open");
     }
 
-    async function saveCloudCode() {
+       async function saveCloudCode() {
       const code = document.getElementById("new-code").value.trim();
       const name = document.getElementById("new-name").value.trim();
       const url = normalizeUrl(document.getElementById("new-url").value);
@@ -660,7 +660,7 @@
       }
 
       if (!CLOUD_API_URL || CLOUD_API_URL.includes("PEGA_AQUI")) {
-        alert("⚠️ Primero pega tu enlace de Google Apps Script en CLOUD_API_URL dentro de index.html para guardar en la nube.");
+        alert("⚠️ Primero pega tu enlace de Google Apps Script en CLOUD_API_URL.");
         return;
       }
 
@@ -668,45 +668,24 @@
       btn.textContent = "⏳ Guardando en la nube...";
       btn.disabled = true;
 
-       try {
-    const query = `${CLOUD_API_URL}?action=add&code=${encodeURIComponent(code)}&name=${encodeURIComponent(name)}&url=${encodeURIComponent(url)}&meta=${encodeURIComponent(meta)}`;
-    await fetch(query, { mode: "no-cors" });
+      try {
+        const query = `${CLOUD_API_URL}?action=add&code=${encodeURIComponent(code)}&name=${encodeURIComponent(name)}&url=${encodeURIComponent(url)}&meta=${encodeURIComponent(meta)}`;
+        await fetch(query, { mode: "no-cors" });
 
-    alert(`✅ ¡Código ${code} publicado en la nube! Ya funciona en todos los televisores y celulares.`);
-    closeAdminModal();
-    document.getElementById("new-code").value = "";
-    document.getElementById("new-name").value = "";
-    document.getElementById("new-url").value = "";
-    document.getElementById("new-meta").value = "";
-    
-    // Recarga la lista de códigos tras 1 segundo para mostrar el nuevo
-    setTimeout(() => {
-      if (typeof loadCloudCodes === "function") loadCloudCodes();
-      else location.reload();
-    }, 1000);
-  } catch (err) {
-    alert("❌ Error de red al guardar: " + err.message);
-  } finally {
-    btn.textContent = "Guardar para Todos";
-    btn.disabled = false;
-  }
+        alert(`✅ ¡Código ${code} publicado en la nube! Ya funciona en todos los televisores y celulares.`);
+        closeAdminModal();
+        document.getElementById("new-code").value = "";
+        document.getElementById("new-name").value = "";
+        document.getElementById("new-url").value = "";
+        document.getElementById("new-meta").value = "";
 
-
-        if (data.status === "ok") {
-          alert(`✅ ¡Código ${code} publicado en la nube! Ya funciona en todos los televisores y celulares.`);
-          closeAdminModal();
-          document.getElementById("new-code").value = "";
-          document.getElementById("new-name").value = "";
-          document.getElementById("new-url").value = "";
-          document.getElementById("new-meta").value = "";
-          await loadCloudCodes();
-        } else {
-          alert("❌ Error al guardar: " + (data.message || "Intenta de nuevo"));
-        }
-      } catch (e) {
-        alert("❌ No se pudo conectar con Google Sheets. Verifica los permisos del Apps Script.");
+        setTimeout(() => {
+          loadCloudCodes();
+        }, 1200);
+      } catch (err) {
+        alert("❌ Error al guardar: " + err.message);
       } finally {
-        btn.textContent = "☁️ Guardar para Todos";
+        btn.textContent = "Guardar para Todos";
         btn.disabled = false;
       }
     }
@@ -719,3 +698,4 @@
   </script>
 </body>
 </html>
+
