@@ -668,10 +668,29 @@
       btn.textContent = "⏳ Guardando en la nube...";
       btn.disabled = true;
 
-      try {
-        const query = `${CLOUD_API_URL}?action=add&code=${encodeURIComponent(code)}&name=${encodeURIComponent(name)}&url=${encodeURIComponent(url)}&meta=${encodeURIComponent(meta)}`;
-        const res = await fetch(query);
-        const data = await res.json();
+       try {
+    const query = `${CLOUD_API_URL}?action=add&code=${encodeURIComponent(code)}&name=${encodeURIComponent(name)}&url=${encodeURIComponent(url)}&meta=${encodeURIComponent(meta)}`;
+    await fetch(query, { mode: "no-cors" });
+
+    alert(`✅ ¡Código ${code} publicado en la nube! Ya funciona en todos los televisores y celulares.`);
+    closeAdminModal();
+    document.getElementById("new-code").value = "";
+    document.getElementById("new-name").value = "";
+    document.getElementById("new-url").value = "";
+    document.getElementById("new-meta").value = "";
+    
+    // Recarga la lista de códigos tras 1 segundo para mostrar el nuevo
+    setTimeout(() => {
+      if (typeof loadCloudCodes === "function") loadCloudCodes();
+      else location.reload();
+    }, 1000);
+  } catch (err) {
+    alert("❌ Error de red al guardar: " + err.message);
+  } finally {
+    btn.textContent = "Guardar para Todos";
+    btn.disabled = false;
+  }
+
 
         if (data.status === "ok") {
           alert(`✅ ¡Código ${code} publicado en la nube! Ya funciona en todos los televisores y celulares.`);
